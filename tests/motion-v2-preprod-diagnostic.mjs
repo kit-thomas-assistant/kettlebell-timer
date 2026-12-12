@@ -71,7 +71,11 @@ try {
     ws.addEventListener('open', resolveOpen, { once: true });
     ws.addEventListener('error', rejectOpen, { once: true });
   });
-  await wait(750);
+  // Wait for the first 3D frame even on cold browser starts.
+  for (let attempt = 0; attempt < 50; attempt++) {
+    if (await evaluate(ws, "!!document.querySelector('#library[open] #demonstration canvas.athlete-3d')")) break;
+    await wait(100);
+  }
 
   const direct = await evaluate(ws, `(async () => {
     const dialog = document.getElementById('library');

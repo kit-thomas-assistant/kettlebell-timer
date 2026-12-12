@@ -2222,7 +2222,7 @@
   }
   #browse { margin-right:auto }
   #library { margin:auto;width:min(94vw,480px);max-height:92dvh;background:#17191c;color:var(--text);padding:20px;border:1px solid #393a3e;border-radius:20px }
-  #library::backdrop { background:#000b;backdrop-filter:blur(5px) }
+  #library::backdrop { background:#020916ed }
   #library form,.playback { display:flex;align-items:center;justify-content:space-between;gap:12px }
   #movement { width:100%;margin-top:14px;background:#282a2d }
   #demonstration { height:min(40dvh,350px);background:radial-gradient(ellipse,#24302f,transparent 70%) }
@@ -2331,7 +2331,7 @@
   .postcard:after { content:'';position:absolute;inset:0;border-radius:inherit;border:1px solid #c8efff29;pointer-events:none }
   #village,#flurry { width:100%;height:100%;inset:0;position:absolute;z-index:-3 }
   #flurry { z-index:-1 }
-  #north { position:absolute;z-index:-2;height:97%;aspect-ratio:1;left:63%;top:0%;transform:translateX(-50%);filter:drop-shadow(2px 3px 4px #071a3544) }
+  #north { position:absolute;z-index:-2;height:97%;aspect-ratio:1;left:63%;top:0%;transform:translateX(-50%);will-change:transform }
   #setup .postcard h1 { color:#fff9e9;font-size:clamp(61px,7.8cqw,82px);line-height:1;text-align:left;text-shadow:0 4px #05112444;margin:0 0 0 4px }
   .edition { display:flex;align-items:center;gap:9px;font:700 12px Arial,sans-serif;letter-spacing:2.6px;color:#a6f6eb;text-transform:uppercase }
   #wish,#scene-toggle { display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:30px;color:white }
@@ -2816,7 +2816,7 @@
 
 <script>
   if (new URLSearchParams(window.location.search).get('motion') !== 'legacy') {
-    document.write('<script src="./motion-rigs-v2.js?v=noel-1"></scr' + 'ipt>');
+    document.write('<script src="./motion-rigs-v2.js?v=noel-2"></scr' + 'ipt>');
   }
 </script>
 <script>
@@ -8288,7 +8288,6 @@ document.addEventListener('visibilitychange', () => {
     visible = false,
     time = 0,
     last = 0,
-    poseTime = -100,
     raf = 0,
     start = -5000,
     lights = [];
@@ -8581,15 +8580,11 @@ document.addEventListener('visibilitychange', () => {
   function run(now) {
     raf = 0;
     if (!visible || document.hidden || document.querySelector('dialog[open]')) return;
-    if (!last || now - last >= 39) {
-      time += last ? Math.min(now - last, 100) : 0;
-      last = now;
-      motion();
-      if (time - poseTime >= 48) {
-        north.dispatchEvent(new CustomEvent('winter-frame', { detail: time }));
-        poseTime = time;
-      }
-    }
+    // One display clock keeps snow and the press in sync on variable refresh screens.
+    time += last ? Math.min(now - last, 80) : 0;
+    last = now;
+    motion();
+    north.dispatchEvent(new CustomEvent('winter-frame', { detail: time }));
     if (!paused) raf = requestAnimationFrame(run);
   }
   function resume() {
@@ -8603,9 +8598,10 @@ document.addEventListener('visibilitychange', () => {
     w = (300 * width) / height;
     mobile = matchMedia('(max-width:780px)').matches;
     for (const canvas of [village, snow]) {
-      canvas.height = 600;
-      canvas.width = Math.ceil(2 * w);
-      canvas.getContext('2d').setTransform(2, 0, 0, 2, 0, 0);
+      const scale = canvas === village ? 2 : Math.min(1.5, devicePixelRatio);
+      canvas.height = Math.ceil(300 * scale);
+      canvas.width = Math.ceil(w * scale);
+      canvas.getContext('2d').setTransform(scale, 0, 0, scale, 0, 0);
     }
     landscape();
     motion();

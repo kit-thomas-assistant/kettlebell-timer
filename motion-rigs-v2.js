@@ -1037,7 +1037,10 @@
           const light = max(0, (0.58 - 0.45 * nx - 0.675 * ny) * nz);
           const edge = max(0, (0.87 * nx - 0.42 * ny - 0.21) * nz);
           const power = 0.495 + 0.61 * light - 0.073 * ny * nz;
-          const shine = 44 * max(0, (0.89 - 0.23 * nx - 0.39 * ny) * nz) ** 22 + 93 * edge ** 3;
+          // Evaluate the specular exponent with multiplies in this per-pixel loop.
+          const spec = max(0, (0.89 - 0.23 * nx - 0.39 * ny) * nz);
+          const s2 = spec * spec, s4 = s2 * s2, s8 = s4 * s4;
+          const shine = 44 * s8 * s8 * s4 * s2 + 93 * edge * edge * edge;
           const j = i * 4;
           pixels[j] = color[0] * power + shine * 0.87;
           pixels[j + 1] = color[1] * power + shine;
@@ -1123,18 +1126,16 @@
   }
   function tick(now) {
     raf = 0;
-    const dt = previous ? now - previous : 33;
-    if (dt >= 30) {
-      previous = now;
-      for (const [container, i] of instances) {
-        if (!container.isConnected || !container.contains(i.canvas)) {
-          instances.delete(container);
-          continue;
-        }
-        if (!active(i)) continue;
-        i.progress = (i.progress + (min(125, dt) * i.speed) / period(i.profile.id)) % 1;
-        draw(i);
+    const dt = previous ? min(80, now - previous) : 0;
+    previous = now;
+    for (const [container, i] of instances) {
+      if (!container.isConnected || !container.contains(i.canvas)) {
+        instances.delete(container);
+        continue;
       }
+      if (!active(i)) continue;
+      i.progress = (i.progress + (dt * i.speed) / period(i.profile.id)) % 1;
+      draw(i);
     }
     run();
   }
@@ -1173,7 +1174,7 @@
   // The postcard runs on its own clock, independent of exercise playback.
   const north = document.querySelector('#north');
   if (north) {
-    const actor = createStage(resolve('Press (droite)'), 480);
+    const actor = createStage(resolve('Press (droite)'), matchMedia('(max-width:780px)').matches ? 340 : 420);
     if (actor) {
       actor.angle = 24;
       actor.hero = true;
