@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Kettlebell Timer</title>
+<title>Kettlebell Timer · Noël</title>
 <link rel="icon" href="iron.webp">
 <style>
   :root {
@@ -2145,12 +2145,7 @@
   .header-actions { margin:0;align-self:center }
   .studio-grid { display:grid;grid-template-columns:1.1fr 1fr;width:100%;gap:40px }
   .programs,.settings { min-width:0;display:flex;flex-direction:column;gap:16px }
-  .hero { position:relative;isolation:isolate;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse 52% 95% at 88% 55%,#af4018,#552517 48%,transparent 100%),linear-gradient(120deg,#1d1e20,#181718);padding:26px;margin-bottom:8px;container-type:inline-size }
   #setup h1 { font:400 14cqw/1.05 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.02em;transform:skew(-6deg);color:#fff }
-  .dial { position:absolute;right:-4%;top:50%;width:55%;aspect-ratio:1;transform:translateY(-50%);z-index:-1;display:grid;place-items:center }
-  .dial:before,.dial:after { content:'';position:absolute;inset:0;border-radius:50%;border:1px solid #ff8e5940 }
-  .dial:after { inset:6%;background:repeating-conic-gradient(#ffab7799 0deg 1deg,transparent 1deg 6deg);mask:radial-gradient(closest-side,transparent 93%,black 94%) }
-  .dial img { position:relative;width:76%;transform:rotate(14deg);filter:drop-shadow(0 10px 9px #0008) }
   .studio-title { font:400 23px/1.15 Anton,sans-serif;letter-spacing:.03em;text-transform:uppercase }
   .featured-grid { grid-template-columns:1fr;gap:9px }
   #setup .featured-card { display:grid;grid-template-columns:38px 1fr 20px;gap:4px 12px;text-align:left;min-height:80px;padding:14px 18px;box-shadow:none }
@@ -2193,9 +2188,7 @@
   .wo-anim-box,.pv-anim-container,#seq-visual { background:radial-gradient(ellipse,#24302f,transparent 70%) }
   #timer-text,.pv-countdown,#seq-clock { font-family:Anton,sans-serif;font-weight:400;font-variant-numeric:tabular-nums }
   @keyframes enterStudio { from { opacity:0;transform:translateY(9px) } }
-  @keyframes settleBell { from { transform:translateX(20%) rotate(32deg) } }
   @media (prefers-reduced-motion:no-preference) {
-    .dial img { animation:settleBell .75s cubic-bezier(.2,.8,.2,1.3) }
     .settings,.programs,#circuit-preview,.pv-main,.wo-center,#sequence-runner,.motion-v2-stage { animation:enterStudio .32s ease-out }
     #setup button { transition:transform .16s,background-color .2s,border-color .2s }
     .featured-card.active .mode-icon { animation:enterStudio .25s ease-out }
@@ -2208,7 +2201,6 @@
   @media(max-width:780px) {
     #setup { max-width:570px }
     .studio-grid { grid-template-columns:minmax(0,1fr) }
-    .hero { padding:20px;margin-bottom:0 }
     .programs,.settings { gap:14px }
     #setup .featured-card { padding:10px 12px;min-height:68px;gap:3px 6px }
     #setup .featured-card .mode-name { font-size:15px }
@@ -2254,7 +2246,6 @@
     .studio-date { display:none }
     #setup #account-trigger { max-width:98px }
   }
-  .dial img { width:69% }
   @media(prefers-reduced-motion:reduce) {
     *,*::before,*::after { animation:none!important;transition:none!important;scroll-behavior:auto!important }
   }
@@ -2333,6 +2324,51 @@
     #coaching { margin-top:8px;font-size:14px }
     #demonstration { height:32dvh }
   }
+  /* Noël — nuit polaire */
+  :root { --bg:#061222; --surface:#10243a; --surface2:#243b52; --text:#fff8e9; --muted:#a9bfd5; --rest:#70e6d2; --accent:#ffcf77; --accent-dim:#dea14b }
+  body { background:radial-gradient(ellipse at 70% 0%,#12334a,transparent 58%),var(--bg);background-repeat:no-repeat }
+  .postcard { width:100%;height:clamp(265px,28vw,302px);position:relative;isolation:isolate;border-radius:22px;overflow:hidden;container-type:inline-size;background:#102441;display:flex;align-items:flex-start;justify-content:center;flex-direction:column;gap:14px;padding-left:4%;box-shadow:0 12px 35px #0208143b }
+  .postcard:after { content:'';position:absolute;inset:0;border-radius:inherit;border:1px solid #c8efff29;pointer-events:none }
+  #village,#flurry { width:100%;height:100%;inset:0;position:absolute;z-index:-3 }
+  #flurry { z-index:-1 }
+  #north { position:absolute;z-index:-2;height:97%;aspect-ratio:1;left:63%;top:0%;transform:translateX(-50%);filter:drop-shadow(2px 3px 4px #071a3544) }
+  #setup .postcard h1 { color:#fff9e9;font-size:clamp(61px,7.8cqw,82px);line-height:1;text-align:left;text-shadow:0 4px #05112444;margin:0 0 0 4px }
+  .edition { display:flex;align-items:center;gap:9px;font:700 12px Arial,sans-serif;letter-spacing:2.6px;color:#a6f6eb;text-transform:uppercase }
+  #wish,#scene-toggle { display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:30px;color:white }
+  #wish { background:#bc1938;border:1px solid #ff7b83;box-shadow:inset 0 2px 8px #f24955,0 4px 16px #50002255;gap:9px;padding:0 18px;font:700 15px Arial,sans-serif;min-height:44px }
+  #wish svg { color:#ffe49e }
+  #wish[aria-pressed=true] { background:#104e61;box-shadow:none;border-color:#84e7dd }
+  #scene-toggle { position:absolute;right:12px;bottom:12px;width:40px;height:40px;background:#041936aa;border:1px solid #ffffff66;font-size:14px }
+  .settings,#library { background:#0c1e32;border-color:#264459 }
+  #setup :is(.mode-card,.featured-card),#browse,#movement,#library button,#setup :is(.dur-btn,.diff-btn,.rest-btn,.equipment-btn),#history-btn,#mobility-launch,#weekly-plan-card { background:#10243a;border-color:#2b455d;color:var(--text) }
+  #setup .equipment-btn[aria-pressed=true],#setup :is(.mode-card,.featured-card,.dur-btn,.diff-btn,.rest-btn,.equipment-btn).active { background:#332937;color:var(--accent);border-color:var(--accent) }
+  #setup .featured-card.active { color:var(--text);background:linear-gradient(115deg,#462538,#242337) }
+  #setup #go-btn:not(.secondary),#cp-go { background:#c7203d;color:#fff;box-shadow:inset 0 1px 0 #ff7480 }
+  #setup .featured-card .mode-desc,#setup .option-group label,.mode-icon,#preview-text { color:#b5c9db }
+  #views button[aria-pressed=true] { background:#113842;color:var(--rest);border-color:var(--rest) }
+  #demonstration,#pv-anim,#wo-anim,#seq-visual { background:radial-gradient(ellipse,#24546599,transparent 71%) }
+  #demonstration { background:radial-gradient(ellipse at 50% 88%,#42638c88,transparent 46%),radial-gradient(ellipse at 30% 25%,#135257,#08182f 70%);margin-top:10px;border-radius:16px }
+  .timer-ring-fill { filter:drop-shadow(0 0 4px #ffbd4955) }
+  .timer-ring-fill.rest { filter:drop-shadow(0 0 5px #69eacb77) }
+  #done,#mobility-complete { background:radial-gradient(ellipse at 50% 0%,#174b54,transparent 68%) }
+  @media(hover:hover) { #setup #wish:hover,#setup #go-btn:not(.secondary):hover { transform:translateY(-2px);background:#d82545 } }
+  @media(max-width:780px) {
+    .postcard { height:clamp(188px,51vw,246px);gap:10px;border-radius:17px }
+    #north { height:90%;top:6%;left:71% }
+    #setup .postcard h1 { font-size:11.4cqw }
+    .edition { font-size:clamp(9px,2.4cqw,11px);letter-spacing:1.2px;gap:5px }
+    .edition svg { width:16px }
+    #wish { font-size:12px;padding:0 10px;gap:6px;min-height:40px }
+    #wish svg { width:16px }
+    #scene-toggle { width:34px;height:34px;right:6px;bottom:6px }
+  }
+  :is(#scene-toggle,#freeze)::before { content:'';display:block;width:11px;height:14px;border-inline:4px solid currentColor;box-sizing:border-box;margin:auto }
+  :is(#scene-toggle,#freeze)[data-paused=true]::before { width:0;height:0;border:8px solid transparent;border-left:13px solid currentColor;transform:translateX(5px) }
+  #freeze[hidden] { display:none }
+  @media(prefers-reduced-motion:no-preference) {
+    .timer-ring-fill.rest { animation:breath 5s ease-in-out infinite }
+    @keyframes breath { 50% { filter:drop-shadow(0 0 10px #69eacbcc) } }
+  }
 </style>
 </head>
 <body>
@@ -2389,12 +2425,17 @@
     </section>
   </div>
   </header>
+  <section class="postcard">
+    <canvas id="village" aria-hidden="true"></canvas>
+    <div id="north" aria-hidden="true"></div>
+    <canvas id="flurry" aria-hidden="true"></canvas>
+    <div class="edition"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="21" height="21" aria-hidden="true"><path id="ice" d="M12 0v24M9 3l3 3 3-3M9 21l3-3 3 3"/><use href="#ice" transform="rotate(60 12 12)"/><use href="#ice" transform="rotate(120 12 12)"/></svg><span></span></div>
+    <h1>Kettlebell<br><span>Timer</span></h1>
+    <button id="wish" type="button" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2Q11 11 20 12Q11 13 10 22Q9 13 0 12Q9 11 10 2M19 0Q20 4 24 5Q20 6 19 10Q18 6 14 5Q18 4 19 0M19 15L20 18L23 19L20 20L19 23L18 20L15 19L18 18Z"/></svg><span></span></button>
+    <button id="scene-toggle" type="button"></button>
+  </section>
   <div class="studio-grid">
   <div class="programs">
-    <div class="hero">
-      <h1>Kettlebell<br><span>Timer</span></h1>
-      <div class="dial" aria-hidden="true"><img src="iron.webp" alt=""></div>
-    </div>
     <h2 class="studio-title" id="program-heading"></h2>
 
   <div class="option-group">
@@ -2553,7 +2594,7 @@
   </div>
   <div id="demonstration"></div>
   <div class="playback">
-    <button id="freeze" type="button">Ⅱ</button>
+    <button id="freeze" type="button"></button>
     <input type="range" min="0" max="1000" value="0" id="position" aria-label="Position">
     <button id="speed" type="button" aria-pressed="false">0.5×</button>
   </div>
@@ -2775,7 +2816,7 @@
 
 <script>
   if (new URLSearchParams(window.location.search).get('motion') !== 'legacy') {
-    document.write('<script src="./motion-rigs-v2.js?v=3d-7a5b3f9"></scr' + 'ipt>');
+    document.write('<script src="./motion-rigs-v2.js?v=noel-1"></scr' + 'ipt>');
   }
 </script>
 <script>
@@ -6023,6 +6064,24 @@ function showAchievement({ focus = true } = {}) {
   done.dataset.stage = 'achievement';
   renderAchievement();
   showOnly('done');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // One short burst, outside the controls and the accessibility tree.
+    for (let i=0; i<36; i++) {
+      const spark = document.createElement('span');
+      spark.setAttribute('aria-hidden','true');
+      spark.style.cssText = 'position:fixed;left:50%;top:32%;pointer-events:none;z-index:10;font-size:20px';
+      spark.style.color = ['#ffcf77','#70e6d2','#fff8e9'][i%3];
+      spark.textContent = '✦';
+      done.append(spark);
+      const x = Math.sin(i*2.4)*(18+i%5*7);
+      const y = Math.cos(i*2.4)*(12+i%4*6);
+      spark.animate([
+        {transform:'scale(0)'},
+        {transform:'translate('+x+'vw,'+y+'vh)',opacity:1,offset:.55},
+        {transform:'translate('+x*1.12+'vw,'+(y+14)+'vh) scale(0)',opacity:0}
+      ],{duration:940+i*13,easing:'ease-out'}).onfinish = () => spark.remove();
+    }
+  }
   if (focus) requestAnimationFrame(() => document.getElementById('achievement-done').focus());
 }
 
@@ -7506,7 +7565,7 @@ function initLibrary() {
   }
   angles.forEach(button=>button.onclick=()=>setView(button));
   function playback() {
-    freeze.textContent = paused ? '▶︎' : '❚❚';
+    freeze.dataset.paused = String(paused);
     freeze.setAttribute('aria-label', paused ? (currentLang==='fr'?'Lire':'Play') : 'Pause');
     freeze.hidden = speed.hidden = reduced.matches;
     speed.setAttribute('aria-pressed',String(slow));
@@ -8208,6 +8267,398 @@ document.getElementById('again-btn').addEventListener('click', () => {
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && ['workout','preview-screen','sequence-runner'].some(id=>document.getElementById(id).style.display === 'flex')) requestWake();
 });
+</script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id),
+    village = $('village'),
+    snow = $('flurry'),
+    north = $('north'),
+    wish = $('wish'),
+    freeze = $('scene-toggle'),
+    reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const tau = 2 * Math.PI,
+    { sin, cos } = Math;
+  let c,
+    w,
+    mobile,
+    seed,
+    magic = false,
+    paused = reduce.matches,
+    visible = false,
+    time = 0,
+    last = 0,
+    poseTime = -100,
+    raf = 0,
+    start = -5000,
+    lights = [];
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  function gradient(x, y, X, Y, ...colors) {
+    const g = c.createLinearGradient(x, y, X, Y);
+    colors.forEach((v, i) => g.addColorStop(i / (colors.length - 1), v));
+    return g;
+  }
+  function rect(x, y, a, b, color) {
+    c.fillStyle = color;
+    c.fillRect(x, y, a, b);
+  }
+  function poly(color, ...points) {
+    c.fillStyle = color;
+    c.beginPath();
+    for (let i = 0; i < points.length; i += 2) c.lineTo(points[i], points[i + 1]);
+    c.closePath();
+    c.fill();
+  }
+  function dot(x, y, r, color) {
+    c.beginPath();
+    c.arc(x, y, r, 0, tau);
+    c.fillStyle = color;
+    c.fill();
+  }
+  function halo(x, y, r, col) {
+    const g = c.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, col);
+    g.addColorStop(1, col.slice(0, 7) + '00');
+    rect(x - r, y - r, 2 * r, 2 * r, g);
+  }
+  function star(x, y, r, color) {
+    poly(
+      color,
+      x,
+      y - r,
+      x + r * 0.19,
+      y - r * 0.2,
+      x + r * 0.8,
+      y,
+      x + r * 0.19,
+      y + r * 0.2,
+      x,
+      y + r,
+      x - r * 0.19,
+      y + r * 0.2,
+      x - r * 0.8,
+      y,
+      x - r * 0.19,
+      y - r * 0.2,
+    );
+  }
+  function fir(x, y, h, lit = false) {
+    c.save();
+    c.translate(x, y);
+    c.scale(h / 100, h / 100);
+    rect(-2, -18, 4, 18, '#0e2136');
+    for (let i = 0; i < 7; i++) {
+      const Y = -7 - i * 12,
+        r = 28 - i * 3.25;
+      poly(
+        i % 2 ? '#0c3040' : '#0e3c4d',
+        0,
+        Y - 24,
+        -r,
+        Y,
+        -r * 0.5,
+        Y - 2,
+        -r * 0.8,
+        Y + 3,
+        0,
+        Y + 1,
+        r * 0.84,
+        Y + 3,
+        r * 0.56,
+        Y - 2,
+        r,
+        Y,
+      );
+      poly('#749dbd', 0, Y - 25, -r, Y, -r * 0.35, Y - 6, 0, Y - 4, r * 0.62, Y - 2, r * 0.46, Y - 5, r, Y);
+      poly('#d6f1ff', 0, Y - 25, -r, Y, -r * 0.34, Y - 8, 0, Y - 7, r * 0.49, Y - 6, r * 0.23, Y - 11);
+      if (lit)
+        for (let j = 0; j < 7 - i; j++) {
+          const u = (j + 0.4) / (7 - i),
+            X = r * (u * 1.7 - 0.85),
+            yy = Y + sin(u * 3) * 3;
+          const color = j % 3 === 1 ? '#ff6460' : '#ffce61';
+          halo(X, yy, 5, color + 'bb');
+          dot(X, yy, 1.05, color);
+          dot(X, yy, 0.52, '#fffada');
+          lights.push([x + (X * h) / 100, y + (yy * h) / 100]);
+        }
+    }
+    if (lit) {
+      halo(0, -104, 17, '#ffb537cc');
+      star(0, -104, 8, '#fff8b6');
+    }
+    c.restore();
+  }
+  function chalet(x, y, k) {
+    c.save();
+    c.translate(x, y);
+    c.scale(k, k);
+    rect(23, -60, 7, 30, '#432d3c');
+    rect(22, -61, 9, 3, '#ecf9ff');
+    rect(-39, -30, 78, 30, '#482b37');
+    rect(5, -30, 34, 30, '#281f36');
+    poly('#633939', -39, -30, -16, -55, 6, -30);
+    poly('#89adca', -16, -55, 26, -55, 46, -28, 5, -28);
+    poly('#f5fbff', -46, -27, -17, -59, 28, -59, 46, -30, 23, -49, -14, -50, -41, -26);
+    poly('#d6f1ff', -18, -53, -13, -56, 9, -28, 4, -27);
+    for (const [a, b] of [
+      [-32, -21],
+      [-11, -21],
+      [-21, -38],
+      [12, -20],
+      [26, -20],
+    ]) {
+      halo(a + 5, b + 5, 19, '#ff9639b0');
+      rect(a, b, 9, 11, '#ffb147');
+      rect(a, b, 9, 5, '#fff4a8');
+      rect(a + 4, b, 1, 11, '#ae572f');
+      rect(a, b + 5, 9, 1, '#ae572f');
+    }
+    c.restore();
+  }
+  function landscape() {
+    seed = 7397;
+    lights = [];
+    c = village.getContext('2d');
+    rect(0, 0, w, 300, gradient(0, 0, 0, 230, '#08132f', '#17557a', '#88d8de', '#fbe3c2'));
+    // Curtains of light, sampled in narrow translucent columns.
+    for (let i = 0; i < 2; i++)
+      for (let x = 0; x < w; x++) {
+        const u = x / w,
+          y = 82 + i * 27 + 37 * sin(u * 8 + 2 * i) + 19 * sin(u * 17 + i) + 7 * sin(u * 29);
+        const col = magic ? ['#ff7ac4', '#a687ff'][i] : ['#37f7cb', '#7adffc'][i];
+        c.globalAlpha = (0.4 + rand() * 0.16) * (0.7 + 0.3 * sin(u * 21 + i));
+        rect(
+          x,
+          y - 121,
+          1,
+          128,
+          gradient(x, y - 121, x, y + 7, col + '00', col + '16', col + '77', col + 'ee', col + '00'),
+        );
+      }
+    c.globalAlpha = 1;
+    for (let n = 0; n < 170; n++) {
+      const x = rand() * w,
+        y = rand() * 140;
+      if (n % 14 === 0) star(x, y, 3 + rand() * 3, '#fff8de');
+      else dot(x, y, rand() + 0.25, '#ffffffaa');
+    }
+    const moon = w * (mobile ? 0.866 : 0.802);
+    halo(moon, 64, 100, '#ffebac99');
+    dot(moon, 64, 39, '#fff9d521');
+    dot(moon, 64, 31, '#fff7d9');
+    for (let n = 0; n < 12; n++) dot(moon + rand() * 34 - 17, 47 + rand() * 35, rand() * 6, '#ffd9a33b');
+    for (let i = 0; i < 2; i++) {
+      for (let x = -70; x < w + 120; x += 70 + rand() * 60) {
+        const y = 95 + rand() * 59 + i * 32;
+        poly(i ? '#245179' : '#49799c', x - 169, 239, x, y, x + 153, 239);
+        poly(i ? '#143b62' : '#325f88', x, y, x + 153, 239, x + 24, 239, x + 27, y + 62, x + 8, y + 46);
+        poly(
+          i ? '#96c4df' : '#ccedfa',
+          x - 78,
+          y + ((239 - y) * 78) / 169,
+          x,
+          y,
+          x + 45,
+          y + ((239 - y) * 45) / 153,
+          x + 14,
+          y + 11,
+          x + 20,
+          y + 26,
+          x - 6,
+          y + 12,
+          x - 32,
+          y + 31,
+          x - 27,
+          y + 21,
+        );
+      }
+    }
+    for (let i = 0; i < 2; i++)
+      for (let x = -20; x < w + 22; x += 3 + rand() * 6) {
+        const y = 187 + 17 * sin(x / 72 + i) + rand() * 28 + i * 17;
+        poly(i ? '#0f334c' : '#205171', x - 14, 257, x, y - 32, x + 14, 257);
+      }
+    poly('#82b4d7', 0, 211, w * 0.4, 192, w * 0.74, 221, w, 190, w, 300, 0, 300);
+    if (!mobile) {
+      chalet(w * 0.398, 214, 0.55);
+      chalet(w * 0.47, 219, 0.83);
+      fir(w * 0.516, 226, 76);
+      fir(w * 0.36, 221, 104);
+    }
+    chalet(w * 0.799, 218, mobile ? 0.62 : 1.04);
+    fir(w * 0.73, 230, 78);
+    fir(w * 0.986, 224, 132);
+    fir(w * (mobile ? 0.95 : 0.91), 237, mobile ? 99 : 166, true);
+    for (let x = 0; x < w; x += 20 + rand() * 22)
+      if (x < w * 0.35 || x > w * 0.97) fir(x, 252, 67 + rand() * 139);
+    c.beginPath();
+    c.moveTo(0, 216);
+    c.bezierCurveTo(w * 0.44, 281, w * 0.71, 191, w, 249);
+    c.lineTo(w, 300);
+    c.lineTo(0, 300);
+    c.fillStyle = gradient(0, 219, 0, 300, '#e8faff', '#9fc5e4', '#4c7aac');
+    c.fill();
+    for (let i = 0; i < 70; i++) rect(rand() * w, 240 + rand() * 60, 1 + rand() * 20, 1, '#f1ffff55');
+    c.save();
+    c.scale(1, 0.123);
+    halo(w * (mobile ? 0.71 : 0.63), 261 / 0.123, 108, '#102d5f99');
+    c.restore();
+    fir(w * 1.035, 326, 214);
+    rect(
+      0,
+      0,
+      w,
+      300,
+      gradient(0, 0, w * (mobile ? 0.665 : 0.565), 0, '#06142cfb', '#081936f2', '#071834bd', '#07183400'),
+    );
+  }
+  function motion() {
+    c = snow.getContext('2d');
+    c.clearRect(0, 0, w, 300);
+    const t = time * 0.001,
+      age = (time - start) / 1000;
+    lights.forEach(([x, y], i) => {
+      if (sin(t * 3 + i * 8) > 0.55) star(x, y, 4, '#ffffcd');
+    });
+    if (magic) {
+      // A comet traces an arc before bursting into golden sparks.
+      const X = w * (mobile ? 0.55 : 0.465),
+        Y = mobile ? 62 : 84;
+      if (age < 1)
+        for (let i = 0; i < 56; i++) {
+          const u = age - i * 0.005;
+          if (u < 0) break;
+          const x = w + (X - w) * u,
+            y = Y + 79 * (1 - u) - 77 * sin(u * Math.PI);
+          dot(x, y, (56 - i) / 27, '#fff4bd');
+          if (!i) {
+            halo(x, y, 26, '#ffb53b');
+            star(x, y, 13, '#fff');
+          }
+        }
+      for (let j = 0; j < 3; j++) {
+        const a = age - 1 - j * 0.48;
+        if (a < 0 || a > 2) continue;
+        for (let i = 0; i < 98; i++) {
+          const u = i * 2.4,
+            r = (1 - Math.exp(-a * 3)) * (34 + 32 * sin(i * 94));
+          const x = X + w * [0, 0.34, 0.06][j] + r * cos(u),
+            y = Y + [0, -16, 26][j] + r * sin(u) + a * a * 14;
+          c.globalAlpha = Math.min(1, 2 - a);
+          star(x, y, 2.7 - a, ['#ffe28f', '#fffce6', '#81ffed'][i % 3]);
+        }
+      }
+      c.globalAlpha = 1;
+      if (age > 1) {
+        // A golden constellation settles into the shape of a kettlebell.
+        c.save();
+        c.translate(X,Y);
+        const scale = (mobile ? .72 : 1) * Math.min(1,(age-1)*1.6);
+        c.scale(scale,scale);
+        halo(0,0,66,'#ffb83555');
+        for (let i=0;i<48;i++) {
+          const a=tau*i/48, handle=i<20;
+          const x=handle ? 22*cos(i*Math.PI/19) : 33*cos(a*48/28);
+          const y=handle ? -9-24*sin(i*Math.PI/19) : 26*sin(a*48/28)+15;
+          halo(x,y,7,'#ffce7099');
+          star(x,y,2.7+sin(i+t*2),'#fff7bc');
+        }
+        star(0,14,12+2*sin(t*3),'#fff9c1');
+        c.restore();
+      }
+    }
+    seed = 516;
+    for (let i = 0; i < w * 0.18; i++) {
+      const z = 0.2 + rand(),
+        x = (rand() * w + t * z * 11 + sin(t * 0.7 + i) * 9 + w) % w,
+        y = ((rand() * 320 + t * z * 37) % 320) - 10;
+      c.globalAlpha = (x < w * 0.36 ? 0.28 : 0.8) * z;
+      dot(x, y, 1.52 * z, '#f5feff');
+    }
+    c.globalAlpha = 1;
+  }
+  function run(now) {
+    raf = 0;
+    if (!visible || document.hidden || document.querySelector('dialog[open]')) return;
+    if (!last || now - last >= 39) {
+      time += last ? Math.min(now - last, 100) : 0;
+      last = now;
+      motion();
+      if (time - poseTime >= 48) {
+        north.dispatchEvent(new CustomEvent('winter-frame', { detail: time }));
+        poseTime = time;
+      }
+    }
+    if (!paused) raf = requestAnimationFrame(run);
+  }
+  function resume() {
+    cancelAnimationFrame(raf);
+    last = 0;
+    raf = requestAnimationFrame(run);
+  }
+  function resize() {
+    const { width, height } = village.getBoundingClientRect();
+    if (!height) return;
+    w = (300 * width) / height;
+    mobile = matchMedia('(max-width:780px)').matches;
+    for (const canvas of [village, snow]) {
+      canvas.height = 600;
+      canvas.width = Math.ceil(2 * w);
+      canvas.getContext('2d').setTransform(2, 0, 0, 2, 0, 0);
+    }
+    landscape();
+    motion();
+  }
+  function labels() {
+    const fr = currentLang === 'fr';
+    document.querySelector('.edition span').textContent = fr ? 'Édition de Noël' : 'Christmas edition';
+    wish.lastElementChild.textContent = magic
+      ? fr
+        ? 'Retour au calme'
+        : 'Quiet night'
+      : fr
+        ? 'Faire un vœu'
+        : 'Make a wish';
+    wish.setAttribute('aria-pressed', String(magic));
+    freeze.dataset.paused = String(paused);
+    freeze.title = paused
+      ? fr
+        ? 'Animer le village'
+        : 'Play scene'
+      : fr
+        ? 'Figer le village'
+        : 'Pause scene';
+    freeze.setAttribute('aria-label', freeze.title);
+  }
+  wish.onclick = () => {
+    magic = !magic;
+    start = paused ? time - 6000 : time;
+    labels();
+    landscape();
+    motion();
+  };
+  freeze.onclick = () => {
+    paused = !paused;
+    labels();
+    resume();
+  };
+  reduce.addEventListener('change', () => {
+    paused = reduce.matches;
+    labels();
+    resume();
+  });
+  window.addEventListener('kb:language', labels);
+  document.addEventListener('visibilitychange', resume);
+  document.addEventListener('close', resume, true);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    resume();
+  }).observe(village);
+  new ResizeObserver(resize).observe(village);
+  labels();
+  resize();
+})();
 </script>
 <script src="./history-sync.js"></script>
 <script src="./workout-stats.js"></script>

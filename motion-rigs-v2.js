@@ -141,14 +141,20 @@
   const profiles = new Map(
     catalog.map(([name, id, count]) => [name, { name, id, count, mirror: /\(D\)|droite/.test(name) }]),
   );
-  const normalize = name => String(name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
-  const aliases = new Map([...profiles].map(([name,profile]) => [normalize(name),profile]));
+  const normalize = (name) =>
+    String(name)
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim()
+      .toLowerCase();
+  const aliases = new Map([...profiles].map(([name, profile]) => [normalize(name), profile]));
   aliases.set('kb swing', profiles.get('Kettlebell Swing'));
-  const resolve = name => profiles.get(name) || aliases.get(normalize(name));
+  const resolve = (name) => profiles.get(name) || aliases.get(normalize(name));
   const is = (id, list) => list.split(' ').includes(id);
   function period(id) {
     if (id === 'tgu') return 14200;
-    if (is(id, 'clean-and-press clean-thruster half-get-up-press tactical-lunge push-up-kb-drag')) return 6800;
+    if (is(id, 'clean-and-press clean-thruster half-get-up-press tactical-lunge push-up-kb-drag'))
+      return 6800;
     if (is(id, 'tempo-air-squat kb-arm-bar bird-dog dead-bug mobility-4')) return 5500;
     if (is(id, 'swing single-arm-swing rotational-swing toe-taps mountain-climber')) return 2050;
     if (is(id, 'farmer-carry suitcase-march front-rack-march')) return 2450;
@@ -363,7 +369,11 @@
       const receive = ramp(r, 0.39, 0.965);
       const angle = floor ? 0 : -0.71 * q + 0.42 * sin(PI * r);
       const start = add(S, [two ? 0 : 0.094, -0.609 * cos(angle), 0.61 * sin(angle)]);
-      const end = add(S, [two ? 0 : 0.172 + 0.03 * up, (two ? -0.045 : 0.054) + 0.588 * up, 0.205 - 0.17 * up]);
+      const end = add(S, [
+        two ? 0 : 0.172 + 0.03 * up,
+        (two ? -0.045 : 0.054) + 0.588 * up,
+        0.205 - 0.17 * up,
+      ]);
       if (pull) {
         end[1] += 0.055 * (1 - up);
         end[2] += 0.19 * (1 - up);
@@ -508,7 +518,11 @@
         if (one('single-leg-glute-bridge')) {
           foot(1, off(limb(1).hip, [0, 0.66, 0.751], 0.875), Y, [0, 0.94, 0.33]);
         } else if (one('single-arm-floor-press')) {
-          const elbow = off(limb(1).shoulder, unit([0.22 * (1 - u), -0.042 + 0.352 * u, 0.218 * (1 - u)]), 0.312);
+          const elbow = off(
+            limb(1).shoulder,
+            unit([0.22 * (1 - u), -0.042 + 0.352 * u, 0.218 * (1 - u)]),
+            0.312,
+          );
           const grip = off(elbow, Y, 0.333);
           hand(1, grip, X, elbow);
           bell(grip, [1, -0.63, 0], Z);
@@ -575,7 +589,12 @@
         const reach = sub(post, limb(-1).shoulder);
         hand(-1, len(reach) > 0.646 ? off(limb(-1).shoulder, unit(reach), 0.646) : post, [-1, -0.17, -1]);
         const p = full ? 1 : ramp(u, 0.62, 0.97);
-        hang(1, add(limb(1).shoulder, [0.062 * (1 - p), 0.288 + 0.352 * p, 0.138 * (1 - p)]), [1, -0.6, 0], Z);
+        hang(
+          1,
+          add(limb(1).shoulder, [0.062 * (1 - p), 0.288 + 0.352 * p, 0.138 * (1 - p)]),
+          [1, -0.6, 0],
+          Z,
+        );
         body.yaw = -53;
         body.pitch = 15;
       } else if (one('prone-w', 'prone-y', 'reverse-snow-angel')) {
@@ -589,7 +608,12 @@
             0.067 * u,
             q ? -0.13 : 0.31 * cos(a),
           ]);
-          hand(s, add(elbow, [s * (q ? 0.035 : 0.335 * sin(a)), 0.036 * u, q ? 0.333 : 0.335 * cos(a)]), X, elbow);
+          hand(
+            s,
+            add(elbow, [s * (q ? 0.035 : 0.335 * sin(a)), 0.036 * u, q ? 0.333 : 0.335 * cos(a)]),
+            X,
+            elbow,
+          );
         }
         body.yaw = 175;
         body.pitch = 64;
@@ -636,7 +660,9 @@
           if (s === half) {
             wrist = mix(
               wrist,
-              bird ? off(limb(s).shoulder, [0, 0.134, 0.991], 0.647) : add(limb(-s).shoulder, [0, -0.047, 0.062]),
+              bird
+                ? off(limb(s).shoulder, [0, 0.134, 0.991], 0.647)
+                : add(limb(-s).shoulder, [0, -0.047, 0.062]),
               extend,
             );
             wrist[2] += 0.171 * sin(PI * extend);
@@ -693,7 +719,9 @@
         const tilt = Math.acos((chest - 0.159) / 1.408);
         const pivot = [0, 0.159, -0.821];
         spine(
-          pike ? [0, 0.728 - 0.052 * u, 0.015 + 0.094 * u] : add(pivot, [0, 0.868 * cos(tilt), 0.868 * sin(tilt)]),
+          pike
+            ? [0, 0.728 - 0.052 * u, 0.015 + 0.094 * u]
+            : add(pivot, [0, 0.868 * cos(tilt), 0.868 * sin(tilt)]),
           pike ? 1.99 + 0.348 * u : tilt,
         );
         for (const s of sides) {
@@ -738,16 +766,16 @@
   // Each solid is an oriented ellipsoid. Anatomical landmarks and material
   // boundaries are shared by every pose. Equipment is attached at the grip.
   const skin = [219, 153, 112],
-    hair = [43, 34, 32],
-    shirt = [247, 88, 31],
-    trim = [255, 168, 79],
-    shorts = [43, 55, 77],
-    tights = [77, 93, 119],
-    shoes = [212, 224, 230],
+    hair = [237, 224, 204],
+    shirt = [232, 24, 47],
+    trim = [255, 245, 220],
+    shorts = [161, 17, 39],
+    tights = [41, 58, 81],
+    shoes = [147, 30, 41],
     sole = [74, 89, 109],
-    teal = [31, 195, 172],
-    iron = [54, 83, 93],
-    steel = [128, 155, 167],
+    teal = [255, 181, 39],
+    iron = [111, 63, 24],
+    steel = [250, 197, 97],
     white = [242, 244, 238];
   function model(pose, mirror) {
     const { pelvis: H, chest: S, up: U, right: R, front: F } = pose;
@@ -790,27 +818,29 @@
     oval(off(off(head, headUp, 0.058), headFront, -0.018), 0.099, 0.087, 0.111, hair, headUp, R);
     oval(off(off(head, headUp, 0.099), headFront, 0.021), 0.095, 0.055, 0.101, hair, headUp, R);
     oval(off(off(head, headUp, 0.01), headFront, -0.062), 0.09, 0.092, 0.069, hair, headUp, R);
-    oval(off(off(head, headFront, 0.109), headUp, -0.022), 0.017, 0.026, 0.018, skin, headUp, R);
+    // Attach the cap and beard in head coordinates, even on the floor.
+    const face = (x, y, z) => off(off(off(head, R, x), headUp, y), headFront, z);
+    const hat = (x, y, z, w, h, d, c) => oval(face(x, y, z), w, h, d, c, headUp, R);
+    hat(0, 0.122, -0.015, 0.116, 0.102, 0.127, shirt);
+    bone(face(0.012, 0.178, -0.02), face(0.147, 0.154, -0.056), 0.06, shirt, 0.065, headUp);
+    hat(0.144, 0.125, -0.056, 0.034, 0.064, 0.039, shirt);
+    ball(face(0.153, 0.074, -0.056), 0.044, trim);
+    hat(0, 0.069, 0, 0.127, 0.039, 0.14, white);
+    hat(0, -0.074, 0.054, 0.099, 0.085, 0.087, hair);
+    hat(0, -0.123, 0.091, 0.069, 0.069, 0.058, white);
+    const belt = off(H, U, 0.115);
+    oval(belt, 0.176, 0.057, 0.14, tights, U, R);
+    oval(off(belt, F, 0.136), 0.051, 0.039, 0.013, teal, U, R);
+    oval(off(belt, F, 0.148), 0.028, 0.018, 0.005, tights, U, R);
+    for (const y of [0.23, 0.31, 0.39]) ball(off(off(H, U, y), F, y === 0.23 ? 0.121 : 0.131), 0.016, teal);
     for (const s of sides) {
-      oval(off(off(head, R, 0.09 * s), headUp, -0.014), 0.018, 0.027, 0.019, skin, headUp, R);
-      oval(
-        off(off(off(head, R, 0.04 * s), headFront, 0.095), headUp, 0.016),
-        0.021,
-        0.005,
-        0.009,
-        hair,
-        headUp,
-        R,
-      );
-      oval(
-        off(off(off(head, R, 0.041 * s), headFront, 0.097), headUp, 0.001),
-        0.016,
-        0.005,
-        0.009,
-        hair,
-        headUp,
-        R,
-      );
+      hat(0.09 * s, -0.014, 0, 0.018, 0.027, 0.019, skin);
+      hat(0.04 * s, 0.023, 0.097, 0.027, 0.009, 0.012, white);
+      hat(0.04 * s, 0.001, 0.097, 0.009, 0.012, 0.009, tights);
+      hat(0.06 * s, -0.033, 0.085, 0.024, 0.021, 0.015, [234, 117, 95]);
+      hat(0.059 * s, -0.089, 0.084, 0.043, 0.062, 0.047, white);
+      bone(face(0.004 * s, -0.042, 0.132), face(0.061 * s, -0.065, 0.125), 0.019, trim);
+      ball(face(0, -0.023, 0.116), 0.023, [244, 142, 107]);
       const { hip, knee, ankle, toe, shoulder, elbow, hand } = pose.limbs[s];
       const hem = mix(hip, knee, 0.55),
         calf = mix(knee, ankle, 0.32);
@@ -940,7 +970,7 @@
         top = min(top, y - r);
         bottom = max(bottom, y + r);
       };
-      include(off(p.chest, p.headUp, 0.227), 0.18);
+      include(off(p.chest, p.headUp, 0.227), 0.248);
       include(p.pelvis, 0.19);
       for (const l of Object.values(p.limbs)) {
         for (const k of ['shoulder', 'elbow', 'hand', 'knee', 'ankle']) include(l[k], 0.088);
@@ -1037,21 +1067,23 @@
       return [N * 0.5 + k * (x - cx), N * 0.5 + k * (y - cy)];
     };
     const [x, y] = floor([0, 0, 0]);
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(k, k * sin((pitch * PI) / 180));
-    const radius = 0.419 * size;
-    const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, radius);
-    grad.addColorStop(0, '#47565b77');
-    grad.addColorStop(1, '#42546100');
-    ctx.fillStyle = grad;
-    ctx.fillRect(-radius, -radius, 2 * radius, 2 * radius);
-    ctx.lineWidth = 0.009;
-    ctx.strokeStyle = '#91b6ba52';
-    ctx.beginPath();
-    ctx.arc(0, 0, radius * 0.91, 0, TAU);
-    ctx.stroke();
-    ctx.restore();
+    if (!instance.hero) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(k, k * sin((pitch * PI) / 180));
+      const radius = 0.419 * size;
+      const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, radius);
+      grad.addColorStop(0, '#47565b77');
+      grad.addColorStop(1, '#42546100');
+      ctx.fillStyle = grad;
+      ctx.fillRect(-radius, -radius, 2 * radius, 2 * radius);
+      ctx.lineWidth = 0.009;
+      ctx.strokeStyle = '#91b6ba52';
+      ctx.beginPath();
+      ctx.arc(0, 0, radius * 0.91, 0, TAU);
+      ctx.stroke();
+      ctx.restore();
+    }
     for (const l of Object.values(pose.limbs))
       for (const point of [l.ankle, l.hand, l.knee, l.shoulder, pose.pelvis]) {
         if (point[1] > 0.33) continue;
@@ -1111,23 +1143,16 @@
     else instances.clear();
     if (!instances.size) stop();
   }
-  function mount(container, name) {
-    const profile = resolve(name);
-    if (!profile || !container) return false;
-    const old = instances.get(container);
-    if (old?.profile === profile && container.contains(old.canvas)) {
-      run();
-      return true;
-    }
+  function createStage(profile, n) {
     const canvas = document.createElement('canvas'),
       layer = document.createElement('canvas');
     // Limit raster cost on small displays while keeping edges smooth.
-    const n = container.id === 'demonstration' ? 540 : container.id === 'seq-visual' ? 300 : 400;
+
     canvas.width = canvas.height = layer.width = layer.height = n;
     canvas.className = 'motion-v2-stage athlete-3d';
     canvas.style.cssText = 'display:block;width:100%;height:100%;object-fit:contain;min-width:0';
     canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', name + ' · 3D');
+    canvas.setAttribute('aria-label', profile.name + ' · 3D');
     const ctx = canvas.getContext('2d'),
       buffer = layer.getContext('2d');
     if (!ctx || !buffer) return false;
@@ -1142,6 +1167,36 @@
       depth: new Float32Array(n * n),
       image: buffer.createImageData(n, n),
     };
+    return i;
+  }
+
+  // The postcard runs on its own clock, independent of exercise playback.
+  const north = document.querySelector('#north');
+  if (north) {
+    const actor = createStage(resolve('Press (droite)'), 480);
+    if (actor) {
+      actor.angle = 24;
+      actor.hero = true;
+      north.append(actor.canvas);
+      north.addEventListener('winter-frame', (e) => {
+        actor.progress = (e.detail / 4700 + 0.11) % 1;
+        draw(actor);
+      });
+      draw(actor);
+    }
+  }
+  function mount(container, name) {
+    const profile = resolve(name);
+    if (!profile || !container) return false;
+    const old = instances.get(container);
+    if (old?.profile === profile && container.contains(old.canvas)) {
+      run();
+      return true;
+    }
+    const n = container.id === 'demonstration' ? 540 : container.id === 'seq-visual' ? 300 : 400;
+    const i = createStage(profile, n);
+    if (!i) return false;
+    const { canvas } = i;
     draw(i);
     container.replaceChildren(canvas);
     instances.set(container, i);
