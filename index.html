@@ -2775,7 +2775,7 @@
 
 <script>
   if (new URLSearchParams(window.location.search).get('motion') !== 'legacy') {
-    document.write('<script src="./motion-rigs-v2.js"></scr' + 'ipt>');
+    document.write('<script src="./motion-rigs-v2.js?v=3d-7a5b3f9"></scr' + 'ipt>');
   }
 </script>
 <script>
@@ -7545,6 +7545,10 @@ function initLibrary() {
     showMovement();
   };
   launch.onclick = () => openLibrary('Kettlebell Swing');
+  if (new URLSearchParams(location.search).get('library') === '3d') {
+    // Wait for translated labels and workout settings before opening the dialog.
+    document.addEventListener('DOMContentLoaded', () => launch.click(), { once: true });
+  }
   document.getElementById('cp-list').addEventListener('click', event => {
     const button = event.target.closest('[data-exercise-demo]');
     if (button) openLibrary(button.dataset.exerciseDemo);

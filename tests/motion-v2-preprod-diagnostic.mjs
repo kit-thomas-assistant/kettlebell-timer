@@ -24,7 +24,7 @@ const server = createServer(async (request, response) => {
   }
 });
 await new Promise(resolveListen => server.listen(0, '127.0.0.1', resolveListen));
-const pageUrl = `http://127.0.0.1:${server.address().port}/index.html`;
+const pageUrl = `http://127.0.0.1:${server.address().port}/index.html?library=3d`;
 const browser = spawn(chromium, [
   '--headless=new', '--no-sandbox', '--disable-gpu',
   `--remote-debugging-port=${debugPort}`, `--user-data-dir=${profile}`, pageUrl,
@@ -72,6 +72,16 @@ try {
     ws.addEventListener('error', rejectOpen, { once: true });
   });
   await wait(750);
+
+  const direct = await evaluate(ws, `(async () => {
+    const dialog = document.getElementById('library');
+    const ready = dialog.open && !!dialog.querySelector('#demonstration canvas.athlete-3d')
+      && dialog.querySelectorAll('#views button').length === 4;
+    dialog.close();
+    await new Promise(resolve => setTimeout(resolve, 50));
+    return ready;
+  })()`);
+  if (!direct) throw new Error('Direct 3D library link did not open the 3D viewer');
 
   const result = await evaluate(ws, `(async () => {
     const api = window.KettlebellMotionV2;
