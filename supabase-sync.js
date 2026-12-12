@@ -287,5 +287,14 @@
     cleanAuthCallbackUrl,
   };
 
-  initialize();
+  // Keep the offline path free of third-party requests. Supabase uses the
+  // project reference in its default persisted session key.
+  const sessionKey = 'sb-' + new URL(PROJECT_URL).hostname.split('.')[0] + '-auth-token';
+  if (window.supabase || hasAuthCallback() || localStorage.getItem(sessionKey)) {
+    initialize();
+  } else {
+    ui.status = 'signed-out';
+    renderState();
+    $('account-trigger')?.addEventListener('click', initialize, { once: true });
+  }
 })();

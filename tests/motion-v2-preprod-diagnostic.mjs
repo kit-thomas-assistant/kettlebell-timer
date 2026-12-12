@@ -101,7 +101,7 @@ try {
     const fallbackWorks = !surfaces[1].querySelector('.motion-v2-stage') && surfaces[1].querySelector('svg');
     return {
       apiEnabled: api?.enabled === true,
-      allNamesMapped: api.appExerciseNames.length === 90 && api.appExerciseNames.every(name => api.mapName(name)),
+      allNamesMapped: api.appExerciseNames.length === 97 && api.appExerciseNames.every(name => api.mapName(name)),
       canonicalCount: api.canonicalProfiles.length,
       maps: [api.mapName('Goblet Squat'), api.mapName('Pompes au sol'), api.mapName('Farmer Carry')],
       badgeCount: document.querySelectorAll('.motion-v2-preprod-badge').length,
@@ -112,7 +112,7 @@ try {
 
   const failures = [];
   if (!result.apiEnabled) failures.push('API flag');
-  if (!result.allNamesMapped || result.canonicalCount !== 72) failures.push(`catalogue ${result.canonicalCount}/72`);
+  if (!result.allNamesMapped || result.canonicalCount !== 79) failures.push(`catalogue ${result.canonicalCount}/79`);
   if (JSON.stringify(result.maps) !== JSON.stringify(['squat', 'floor-push-up', 'farmer-carry'])) failures.push(`mapping ${result.maps}`);
   if (result.badgeCount !== 0) failures.push(`production badge ${result.badgeCount}`);
   result.bellChecks.forEach(check => {
@@ -135,8 +135,58 @@ try {
   })()`);
   if (!reduced.reduced || reduced.mounted !== 2) failures.push('reduced motion lifecycle');
 
+  const checks = await evaluate(ws, `(async () => {
+    const api = window.KettlebellMotionV2;
+    const stage = document.getElementById('demonstration');
+    document.getElementById('browse').click();
+    const errors = [];
+    for (const name of api.appExerciseNames) {
+      if (!api.mount(stage,name)) { errors.push(name); continue; }
+      for (let frame=0;frame<=40;frame++) {
+        api.playback(stage,{paused:true,progress:frame/40});
+        if (/NaN|undefined|Infinity/.test(stage.innerHTML)) errors.push([name,frame]);
+      }
+    }
+    api.mount(stage,'KB Swing');
+    const feet = new Set();
+    const heights = [];
+    for (const progress of [0,.25,.5,.75,1]) {
+      api.playback(stage,{paused:true,progress});
+      const paths = [...stage.querySelectorAll('path.motion-v2-limb')];
+      feet.add(paths.slice(-3,-1).map(p=>p.getAttribute('d')).join(' '));
+      heights.push(stage.querySelector('.motion-v2-head').cy.baseVal.value);
+    }
+    const swing = feet.size===1 && heights[0] > heights[2]+30 && heights[0]===heights[4];
+    document.getElementById('library').close();
+    await new Promise(resolve=>setTimeout(resolve,35));
+    const closed = api.snapshot().mounted===2;
+
+    const label = 'A & B <strong>Work</strong>';
+    localStorage.setItem('kb_history',JSON.stringify([{mode:label,exercises:[label],date:new Date()}]));
+    showHistory();
+    const history = document.querySelector('.history-mode')?.textContent === label &&
+      document.querySelector('.history-detail')?.textContent.includes(label);
+    closeHistory();
+
+    let elapsed = 0;
+    startClock(seconds=>{elapsed+=seconds});
+    clockAnchor -= 3200;
+    await new Promise(resolve=>setTimeout(resolve,180));
+    pauseClock(true);
+    const delayed = elapsed===3;
+    pauseStarted -= 2200;
+    clockAnchor -= 2200;
+    pauseClock(false);
+    await new Promise(resolve=>setTimeout(resolve,160));
+    clearInterval(timerInterval);
+    return {errors,swing,closed,history,clock:delayed && elapsed===3};
+  })()`);
+  if (checks.errors.length || !checks.swing || !checks.closed || !checks.history || !checks.clock) {
+    failures.push(JSON.stringify(checks));
+  }
+
   if (failures.length) throw new Error(`Motion V2 diagnostics failed: ${failures.join(', ')}`);
-  console.log(`Motion V2 preprod diagnostics passed: ${result.bellChecks.length} bell-count cases, 3 surfaces, fallback, idempotence, reduced motion.`);
+  console.log(`Motion V2 preprod diagnostics passed: ${result.bellChecks.length} bell-count cases, 3 surfaces, fallback, idempotence, reduced motion, 97 names × 41 frames, swing, history and clock.`);
   ws.close();
 } finally {
   browser.kill('SIGTERM');

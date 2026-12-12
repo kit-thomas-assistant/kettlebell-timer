@@ -290,8 +290,8 @@
         const hingeTop = alter(side, { kb:[181,202], lw:[177,188], rw:[185,188], le:[169,147],re:[188,147] });
         const hingeMid = alter(hingeTop, { head:[129,119],neck:[149,137],ls:[143,151],rs:[158,157],le:[164,184],re:[174,186],lw:[180,216],rw:[187,216],lh:[193,205],rh:[205,210],lk:[170,256],rk:[220,256],kb:[184,233], gaze:[126,115,103,118] });
         const hingeFloor = alter(hingeMid, { head:[120,142],neck:[143,158],ls:[137,171],rs:[153,176],le:[158,205],re:[170,207],lw:[178,259],rw:[187,259],lh:[198,223],rh:[211,228],lk:[171,270],rk:[224,270],kb:[183,284], gaze:[117,139,95,145] });
-        const rack = alter(front, { le:[148,126],lw:[169,116],re:[213,143],rw:[220,175],kb:[160,112],angle:-8 });
-        const overhead = alter(rack, { le:[165,72],lw:[174,31],kb:[174,22],angle:3 });
+        const rack = alter(front, { le:[143,142],lw:[157,108],re:[213,143],rw:[220,175],kb:[142,117],angle:58 });
+        const overhead = alter(rack, { le:[148,68],lw:[147,29],kb:[131,38],angle:58 });
         const cleanBack = alter(hingeMid, { lw:[181,220], kb:[191,235], bellLayer:'behind-pelvis' });
         const cleanFloat = alter(front, { le:[145,132],lw:[152,125],kb:[147,129],angle:-24 });
         const deadCleanFloor = alter(hingeFloor, { lw:[169,270],kb:[169,286], angle:-5 });
@@ -366,20 +366,20 @@
         defs['squat-clean']=seed('squat-clean','Squat Clean','clean',squatCleanPoses,['Départ sol','Traction','Rack','Front squat'],{mirrorable:true,renderer:'dynamic-depth',composition:{kind:'concat',profiles:['dead-clean','single-arm-front-squat'],junction:'rack'},renderMeta:{bellCount:1,dynamicZ:true}});
       
         const snatchHigh=alter(front,{le:[135,113],lw:[144,103],kb:[137,105],angle:-30});
-        const snatchPunch=alter(overhead,{kb:[174,22],angle:4});
+        const snatchPunch=alter(overhead,{kb:[131,38],angle:58});
         defs['snatch']=seed('snatch','Snatch','ballistic',[oneSwingBack,oneSwingFloat,snatchHigh,snatchPunch],['Backswing','Extension / float','High pull étroit','Punch-through overhead'],{familyProfile:'clean',mirrorable:true,renderer:'dynamic-depth',renderMeta:{bellCount:1,dynamicZ:true,zByPose:['behind-pelvis','front','front','forearm-overhead']},sources:SOURCE.snatch,flags:['Cloche loin du corps ou épaule qui lève','Coude arraché au drop ou impact sur avant-bras'],appVariants:[{id:'snatch-left',title:'Snatch (G)',mirror:false},{id:'snatch-right',title:'Snatch (D)',mirror:true}]});
         const highPullTop=alter(front,{le:[132,116],lw:[156,121],kb:[146,128],angle:-20,rw:[214,173]});
         defs['high-pull']=seed('high-pull','High Pull','ballistic',[oneSwingBack,oneSwingFloat,highPullTop],['Backswing','Extension','Coude vers arrière'],{familyProfile:'clean',mirrorable:true,renderer:'dynamic-depth',renderMeta:{bellCount:1,dynamicZ:true},flags:['Upright row ou traction d’épaule','Cloche éloignée du sternum'],appVariants:[{id:'high-pull-left',title:'High Pull (G)',mirror:false},{id:'high-pull-right',title:'High Pull (D)',mirror:true}]});
       
-        defs['strict-press-standing']=seed('strict-press-standing','Press strict debout','press',[rack,alter(rack,{le:[151,91],lw:[166,65],kb:[161,57]}),overhead],['Rack','Mi-presse','Verrouillage'],{mirrorable:true,renderer:'forearm-rack',appVariants:[{id:'press-left',title:'Press (gauche)',mirror:false},{id:'press-right',title:'Press (droite)',mirror:true}]});
+        defs['strict-press-standing']=seed('strict-press-standing','Press strict debout','press',[rack,alter(rack,{le:[129,99],lw:[145,65],kb:[129,74],angle:58}),overhead],['Rack','Mi-presse','Verrouillage'],{mirrorable:true,renderer:'forearm-rack',appVariants:[{id:'press-left',title:'Press (gauche)',mirror:false},{id:'press-right',title:'Press (droite)',mirror:true}]});
         const dip=alter(rack,{head:[180,66],neck:[180,94],ls:[157,108],rs:[203,108],lh:[166,200],rh:[194,200],lk:[149,258],rk:[211,258],kb:[160,124],lw:[169,128],le:[148,138]});
         defs['push-press']=seed('push-press','Push Press','press',[rack,dip,overhead],['Rack','Dip vertical court','Extension et lockout'],{mirrorable:true,renderer:'forearm-rack',appVariants:[{id:'push-press-left',title:'Push Press (G)',mirror:false},{id:'push-press-right',title:'Push Press (D)',mirror:true}],flags:['Dip transformé en squat','Bras part avant les jambes ou côtes ouvertes']});
         defs['clean-and-press']=seed('clean-and-press','Clean & Press','clean',concat(cleanPoses,[overhead]),['Backswing','Float','Rack','Press / lockout'],{mirrorable:true,renderer:'dynamic-depth',composition:{kind:'concat',profiles:['single-arm-clean','strict-press-standing'],junction:'rack'},renderMeta:{bellCount:1,dynamicZ:true},appVariants:[{id:'clean-press-left',title:'Clean & Press (G)',mirror:false},{id:'clean-press-right',title:'Clean & Press (D)',mirror:true}]});
-        const halfRack=alter(rack,{lh:[169,205],rh:[195,205],lk:[164,270],rk:[235,266],la:[161,310],ra:[275,310],lt:[142,312],rt:[294,312]});
-        const halfOverhead=alter(halfRack,{le:[165,72],lw:[174,31],kb:[174,22]});
+        const halfRack=alter(rack,{lh:[169,205],rh:[195,205],lk:[113,249],rk:[201,307],la:[112,310],ra:[271,309],lt:[93,312],rt:[290,312]});
+        const halfOverhead=alter(halfRack,{le:[148,68],lw:[147,29],kb:[131,38],angle:58});
         defs['half-kneeling-press']=seed('half-kneeling-press','Half-Kneeling Press','press',[halfRack,halfOverhead],['Rack demi-genou','Lockout'],{mirrorable:true,renderer:'forearm-rack',renderMeta:{bellCount:1,dynamicZ:false,groundContact:['rear-knee']}});
-        const seatedRack=alter(rack,{lh:[166,231],rh:[194,231],lk:[121,271],rk:[239,271],la:[75,310],ra:[285,310],lt:[55,312],rt:[305,312]});
-        const seatedOverhead=alter(seatedRack,{le:[165,72],lw:[174,31],kb:[174,22]});
+        const seatedRack=alter(rack,{head:[180,147],neck:[180,175],ls:[151,188],rs:[209,188],le:[143,224],lw:[157,193],kb:[142,202],re:[222,227],rw:[238,262],lh:[166,289],rh:[194,289],lk:[121,291],rk:[239,291],la:[75,310],ra:[285,310],lt:[55,312],rt:[305,312]});
+        const seatedOverhead=alter(seatedRack,{le:[148,148],lw:[147,109],kb:[131,118],angle:58});
         defs['seated-strict-press']=seed('seated-strict-press','Seated Strict Press','press',[seatedRack,seatedOverhead],['Rack assis','Lockout assis'],{mirrorable:true,renderer:'forearm-rack',renderMeta:{bellCount:1,dynamicZ:false,groundContact:['pelvis','legs']}});
         defs['thruster']=seed('thruster','Thruster','press',thrusterPoses,['Rack','Squat bas','Transfert jambes-bras / lockout'],{mirrorable:true,renderer:'forearm-rack',renderMeta:{bellCount:1,dynamicZ:false},flags:['Press depuis le fond du squat','Cloche projetée en avant ou côtes ouvertes'],appVariants:[{id:'thruster-left',title:'Thruster (G)',mirror:false},{id:'thruster-right',title:'Thruster (D)',mirror:true}]});
         defs['clean-thruster']=seed('clean-thruster','Clean + Thruster par côté','clean',concat(cleanPoses,thrusterPoses.slice(1)),['Backswing','Float','Rack','Squat','Lockout'],{mirrorable:true,renderer:'dynamic-depth',composition:{kind:'concat',profiles:['single-arm-clean','thruster'],junction:'rack'},renderMeta:{bellCount:1,dynamicZ:true}});
@@ -909,6 +909,55 @@
         ...bodyweightAppExerciseMap
       };
 
+      // Coordinates are projected onto the same 360 x 340 stage as the strength rigs.
+      // Keep support points identical across poses, including the wall and floor grips.
+      function upright(x,y,lk,rk,la,ra) {
+        return P([x,y-126],[x,y-99],[x-27,y-85],[x+27,y-85],
+          [x-36,y-52],[x+36,y-52],[x-6,y-72],[x+6,y-72],
+          [x-17,y],[x+17,y],lk,rk,la,ra,[la[0]-19,la[1]+2],[ra[0]+19,ra[1]+2]);
+      }
+      const wide = (x,y,l,r) => upright(x,y,l,r,[86,310],[274,310]);
+      const tall = wide(180,212,[116,255],[244,255]);
+      const shift = wide(127,246,[83,265],[209,278]);
+      const wall = pose => ({...pose,lw:[34,157],le:[(pose.ls[0]+34)/2,183]});
+      const floorSquat = (y,knee) => ({
+        ...upright(180,y,[112,knee],[248,knee],[123,310],[237,310]),
+        head:[180,198],neck:[180,216],ls:[153,223],rs:[207,223],
+        le:[149,266],re:[211,266],lw:[151,310],rw:[209,310]
+      });
+      const elephant = left => P([123,239],[135,217],[122,226],[142,229],
+        [109,267],[131,270],[96,310],[120,310],[191,187],[209,190],
+        left?[179,250]:[211,249],left?[230,249]:[198,251],
+        [231,310],[251,310],[211,312],[231,312]);
+      const seated = side => ({
+        ...upright(180,286,[130+side*54,242+Math.abs(side)*48],[230+side*54,242+Math.abs(side)*48],[121,310],[239,310]),
+        le:[129,247],re:[231,247],lw:[103,286],rw:[257,286],lt:[138,312],rt:[222,312]
+      });
+      const stride = (x,y,knee,ankle) => ({
+        ...upright(x,y,[228,256],knee,[218,310],ankle),
+        lt:[239,312],rt:[ankle[0]+15,ankle[1]+12]
+      });
+      const mobility = [
+        ['Fente avant dynamique',[
+          stride(171,247,[135,305],[77,300]),stride(200,204,[163,259],[122,277]),
+          stride(218,190,[280,191],[276,251])]],
+        ['Mobilité latérale hanches/adducteurs',[tall,shift]],
+        ['Squat profond mains au sol',[floorSquat(269,247),floorSquat(208,262)]],
+        ['Elephant Walk',[elephant(true),elephant(false)]],
+        ['Transitions 90/90',[seated(-1),seated(0),seated(1)]],
+        ['Squat Cosaque assisté',[wall(tall),wall(wide(113,265,[75,251],[202,287]))],
+          {type:'support',x:22,y:90,width:12,height:230}],
+        ['Squat cavalier',[tall,wide(180,259,[96,254],[264,254])]]
+      ];
+      mobility.forEach(([title,poses,prop],i) => {
+        const id = 'mobility-'+i;
+        const sequence = poses.length === 2 ? [0,1] : [0,1,2,1];
+        exerciseSeeds[id] = { title,poses,sequence,prop,family:'mobility',equipment:['bodyweight'],
+          duration:i===3 ? 2800 : 4200, segment:sequence.map(()=>1) };
+        canonicalProfiles.push(id);
+        appExerciseMap[title] = id;
+      });
+
       const canonicalIdFor = id => {
         const packetVariant = kettlebellPacket.variantSeeds[id];
         const canonical = packetVariant?.extends || id;
@@ -977,6 +1026,38 @@
         fixedKeys.forEach(key => { seed.poses[1][key] = [...seed.poses[0][key]]; });
       });
 
+      // The supporting hand stays on the floor while the loaded arm presses.
+      const halfGetUp = exerciseSeeds['half-get-up-press'].poses;
+      Object.assign(halfGetUp[1], {le:[105,262],lw:[117,219],re:[162,300],rw:[193,311]});
+      Object.assign(halfGetUp[2], {le:[142,238],lw:[161,192],kb:[146,202],angle:56,
+        re:[133,260],rw:[94,310]});
+      Object.assign(halfGetUp[3], {le:[148,163],lw:[151,119],kb:[136,129],angle:56,
+        re:[133,260],rw:[94,310]});
+      Object.assign(exerciseSeeds['squat-clean'].poses[3], {lw:[164,143],le:[143,177],kb:[149,153]});
+      exerciseSeeds['double-front-squat'].poses.forEach(pose => {
+        const y = pose.bells[0].y;
+        Object.assign(pose,{lw:[166,y-11],rw:[194,y-11],le:[148,y+25],re:[212,y+25]});
+        pose.bells[0].angle=50;
+        pose.bells[1].angle=-50;
+      });
+      // Keep the loaded wrist vertically stacked through the get-up and
+      // maintain a single planted foot during the sweep.
+      exerciseSeeds.tgu.poses.forEach((pose,i) => {
+        const [x,y] = pose.rs;
+        pose.re=[x,y-44]; pose.rw=[x,y-88];
+        pose.kb=[x+15,y-79]; pose.angle=-59;
+        if (i<6) { pose.ra=[261,309]; pose.rt=[280,311]; }
+      });
+      // Add a double-support phase rather than blending two lifted feet.
+      for (const id of ['farmer-carry','suitcase-march','front-rack-march']) {
+        const seed = exerciseSeeds[id];
+        const [a,b] = seed.poses;
+        const contact = {...a,ra:b.ra,rt:b.rt,rk:b.rk};
+        seed.poses=[contact,a,b];
+        seed.sequence=[0,1,0,2];
+        seed.segment=[1,1,1,1];
+      }
+
       function buildExerciseCatalog(seeds) {
         const cache = {};
         const resolve = (id, chain = []) => {
@@ -1007,384 +1088,14 @@
         return cache;
       }
 
+      exerciseSeeds.swing.duration = 2400;
+      exerciseSeeds['single-arm-swing'].duration = 2600;
       const exercises = buildExerciseCatalog(exerciseSeeds);
       const catalogEntries = canonicalProfiles.map(id => exercises[id]).sort((a, b) => a.title.localeCompare(b.title, 'fr'));
-      if (catalogEntries.length !== 72 || new Set(catalogEntries.map(ex => ex.id)).size !== 72) {
-        throw new Error(`Canonical catalogue mismatch: ${catalogEntries.length}/72`);
+      if (catalogEntries.length !== 79 || new Set(catalogEntries.map(ex => ex.id)).size !== 79) {
+        throw new Error(`Canonical catalogue mismatch: ${catalogEntries.length}/79`);
       }
-      if (Object.keys(appExerciseMap).length !== 90) throw new Error(`App alias mismatch: ${Object.keys(appExerciseMap).length}/90`);
-
-/* Superseded per-instance renderer draft kept inside the isolated preview only.
-      const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const instances = new WeakMap();
-      const liveInstances = new Set();
-      const normalizedAliases = new Map();
-
-      const normalizeName = value => String(value || '')
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, ' ')
-        .trim();
-
-      const canonicalTarget = target => {
-        const variant = kettlebellPacket.variantSeeds[target];
-        const canonical = variant?.extends || target;
-        return canonicalBindings[canonical] || canonical;
-      };
-
-      Object.entries(appExerciseMap).forEach(([name, id]) => normalizedAliases.set(normalizeName(name), canonicalTarget(id)));
-      Object.values(exercises).forEach(exercise => {
-        normalizedAliases.set(normalizeName(exercise.id), exercise.id);
-        normalizedAliases.set(normalizeName(exercise.title), exercise.id);
-        (exercise.aliases || []).forEach(alias => normalizedAliases.set(normalizeName(alias), exercise.id));
-      });
-
-      function resolveExercise(nameOrId) {
-        if (!nameOrId) return null;
-        if (typeof nameOrId === 'object' && nameOrId.id && exercises[nameOrId.id]) return exercises[nameOrId.id];
-        const direct = exercises[nameOrId];
-        if (direct) return direct;
-        const mapped = appExerciseMap[nameOrId] || normalizedAliases.get(normalizeName(nameOrId));
-        return mapped ? exercises[canonicalTarget(mapped)] || null : null;
-      }
-
-      function mirrorFor(nameOrId, exercise) {
-        const target = appExerciseMap[nameOrId] || null;
-        const variant = target ? kettlebellPacket.variantSeeds[target] : null;
-        const rightLabel = /(?:\(D\)|droite|right)/i.test(String(nameOrId || ''));
-        return Boolean(exercise.mirror) !== Boolean(variant?.mirror || (!variant && exercise.mirrorable && rightLabel));
-      }
-
-      function installStyles() {
-        if (document.getElementById('motion-rig-v2-styles')) return;
-        const style = document.createElement('style');
-        style.id = 'motion-rig-v2-styles';
-        style.textContent = `
-          .motion-rig-v2-svg { display:block; width:100%; height:100%; overflow:visible; contain:layout style paint; }
-          .motion-rig-v2-svg .mv2-ground { stroke:color-mix(in srgb,var(--body-color) 20%,transparent); stroke-width:2; }
-          .motion-rig-v2-svg .mv2-body-shadow { fill:none; stroke:color-mix(in srgb,var(--bg) 72%,transparent); stroke-width:13; stroke-linecap:round; stroke-linejoin:round; }
-          .motion-rig-v2-svg .mv2-body { fill:none; stroke:var(--body-color); stroke-width:8; stroke-linecap:round; stroke-linejoin:round; }
-          .motion-rig-v2-svg .mv2-torso { fill:color-mix(in srgb,var(--body-color) 16%,transparent); stroke:var(--body-color); stroke-width:4; }
-          .motion-rig-v2-svg .mv2-head { fill:color-mix(in srgb,var(--body-color) 13%,var(--surface)); stroke:var(--body-color); stroke-width:5; }
-          .motion-rig-v2-svg .mv2-pelvis { fill:color-mix(in srgb,var(--body-color) 18%,var(--surface)); stroke:var(--body-color); stroke-width:3; }
-          .motion-rig-v2-svg .mv2-hand { fill:var(--body-color); stroke:var(--surface); stroke-width:2; }
-          .motion-rig-v2-svg .mv2-kb-handle { fill:none; stroke:var(--kb-color); stroke-width:7; stroke-linecap:round; }
-          .motion-rig-v2-svg .mv2-kb-body { fill:color-mix(in srgb,var(--kb-color) 62%,var(--surface)); stroke:var(--kb-color); stroke-width:3; }
-          .motion-rig-v2-svg .mv2-kb-shine { fill:color-mix(in srgb,var(--kb-color) 45%,transparent); }
-          .motion-rig-v2-svg .mv2-prop { fill:color-mix(in srgb,var(--body-color) 8%,var(--surface)); stroke:color-mix(in srgb,var(--body-color) 52%,transparent); stroke-width:4; }
-          .motion-rig-v2-svg .mv2-gaze { stroke:var(--accent); stroke-width:2; stroke-dasharray:5 6; opacity:.55; }
-          .motion-v2-preprod-badge { position:fixed; z-index:9999; inset:calc(env(safe-area-inset-top) + 8px) 8px auto auto; padding:5px 8px; border:1px solid color-mix(in srgb,var(--rest) 65%,transparent); border-radius:999px; background:color-mix(in srgb,var(--bg) 88%,transparent); color:var(--rest); font:800 10px/1 'Inter',sans-serif; letter-spacing:.12em; pointer-events:none; }
-          @media (prefers-reduced-motion: reduce) { .motion-rig-v2-svg { scroll-behavior:auto; } }
-        `;
-        document.head.appendChild(style);
-      }
-
-      const svgNode = (name, attrs = {}) => {
-        const node = document.createElementNS('http://www.w3.org/2000/svg', name);
-        Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
-        return node;
-      };
-      const point = p => `${p[0]} ${p[1]}`;
-      const mixNumber = (a, b, t) => a + (b - a) * t;
-      const mixPoint = (a, b, t) => [mixNumber(a[0], b[0], t), mixNumber(a[1], b[1], t)];
-      const smoothstep = t => {
-        const clamped = Math.max(0, Math.min(1, t));
-        return clamped * clamped * (3 - 2 * clamped);
-      };
-      const smootherstep = t => {
-        const clamped = Math.max(0, Math.min(1, t));
-        return clamped * clamped * clamped * (clamped * (clamped * 6 - 15) + 10);
-      };
-
-      function mixPose(a, b, t) {
-        const pose = {};
-        ['head','neck','ls','rs','le','re','lw','rw','lh','rh','lk','rk','la','ra','lt','rt','kb'].forEach(key => {
-          pose[key] = mixPoint(a[key], b[key], t);
-        });
-        pose.angle = mixNumber(a.angle || 0, b.angle || 0, t);
-        if (a.gaze && b.gaze) pose.gaze = a.gaze.map((value, index) => mixNumber(value, b.gaze[index], t));
-        else pose.gaze = t < .5 ? a.gaze : b.gaze;
-        if (Array.isArray(a.bells) && Array.isArray(b.bells)) {
-          pose.bells = a.bells.map((bell, index) => {
-            const next = b.bells.find(candidate => candidate.id === bell.id) || b.bells[index] || bell;
-            return {
-              id: bell.id || next.id || `bell-${index}`,
-              x: mixNumber(bell.x, next.x, t),
-              y: mixNumber(bell.y, next.y, t),
-              angle: mixNumber(bell.angle || 0, next.angle || 0, t),
-              layer: t < .5 ? bell.layer : next.layer
-            };
-          });
-        } else if (Array.isArray(a.bells) || Array.isArray(b.bells)) {
-          pose.bells = t < .5 ? a.bells : b.bells;
-        }
-        pose.bellLayer = t < .5 ? a.bellLayer : b.bellLayer;
-        pose.props = t < .5 ? a.props : b.props;
-        return pose;
-      }
-
-      function expectedBellCount(exercise) {
-        if (Number.isInteger(exercise.renderMeta?.bellCount)) return Math.max(0, exercise.renderMeta.bellCount);
-        if (exercise.renderer === 'floor-marker' || exercise.renderer === 'offset-base') return 1;
-        return exercise.equipment.includes('kettlebell') ? 1 : 0;
-      }
-
-      function createBell() {
-        const group = svgNode('g', { 'data-motion-bell': 'true' });
-        group.append(
-          svgNode('path', { class: 'mv2-kb-handle', d: 'M-11 -2 C-11 -17 11 -17 11 -2' }),
-          svgNode('path', { class: 'mv2-kb-body', d: 'M-15 -1 Q-20 15 -11 24 Q0 31 11 24 Q20 15 15 -1 Z' }),
-          svgNode('ellipse', { class: 'mv2-kb-shine', cx: -6, cy: 9, rx: 3, ry: 8 })
-        );
-        return group;
-      }
-
-      function createScene(exercise) {
-        const svg = svgNode('svg', {
-          class: 'motion-rig-v2-svg', viewBox: '0 0 360 360', role: 'img',
-          'aria-label': `${exercise.title}, animation biomécanique`, preserveAspectRatio: 'xMidYMid meet',
-          'data-motion-rig-v2': exercise.id
-        });
-        const root = svgNode('g', { 'data-part': 'root' });
-        const ground = svgNode('line', { class: 'mv2-ground', x1: 28, y1: 318, x2: 332, y2: 318 });
-        const decor = svgNode('g', { 'data-part': 'decor', 'aria-hidden': 'true' });
-        const athlete = svgNode('g', { 'data-part': 'athlete' });
-        const rearArmShadow = svgNode('path', { class: 'mv2-body-shadow', 'data-part': 'rear-arm-shadow' });
-        const rearArm = svgNode('path', { class: 'mv2-body', 'data-part': 'rear-arm' });
-        const rearLegShadow = svgNode('path', { class: 'mv2-body-shadow', 'data-part': 'rear-leg-shadow' });
-        const rearLeg = svgNode('path', { class: 'mv2-body', 'data-part': 'rear-leg' });
-        const torso = svgNode('path', { class: 'mv2-torso', 'data-part': 'torso' });
-        const neck = svgNode('path', { class: 'mv2-body', 'data-part': 'neck' });
-        const pelvis = svgNode('ellipse', { class: 'mv2-pelvis', 'data-part': 'pelvis', rx: 22, ry: 13 });
-        const head = svgNode('circle', { class: 'mv2-head', 'data-part': 'head', r: 16 });
-        const frontArmShadow = svgNode('path', { class: 'mv2-body-shadow', 'data-part': 'front-arm-shadow' });
-        const frontArm = svgNode('path', { class: 'mv2-body', 'data-part': 'front-arm' });
-        const frontLegShadow = svgNode('path', { class: 'mv2-body-shadow', 'data-part': 'front-leg-shadow' });
-        const frontLeg = svgNode('path', { class: 'mv2-body', 'data-part': 'front-leg' });
-        const rearShoe = svgNode('path', { class: 'mv2-body', 'data-part': 'rear-shoe' });
-        const frontShoe = svgNode('path', { class: 'mv2-body', 'data-part': 'front-shoe' });
-        const rearHand = svgNode('circle', { class: 'mv2-hand', 'data-part': 'rear-hand', r: 6 });
-        const frontHand = svgNode('circle', { class: 'mv2-hand', 'data-part': 'front-hand', r: 6 });
-        const gaze = svgNode('line', { class: 'mv2-gaze', 'data-part': 'gaze', display: 'none' });
-        athlete.append(rearArmShadow, rearArm, rearLegShadow, rearLeg, torso, neck, pelvis, head, frontArmShadow, frontArm, frontLegShadow, frontLeg, rearShoe, frontShoe, rearHand, frontHand, gaze);
-        const bellLayer = svgNode('g', { 'data-part': 'bell-layer' });
-        root.append(ground, decor, athlete, bellLayer);
-        svg.appendChild(root);
-        return { svg, root, ground, decor, athlete, bellLayer, rearArmShadow, rearArm, rearLegShadow, rearLeg, torso, neck, pelvis, head, frontArmShadow, frontArm, frontLegShadow, frontLeg, rearShoe, frontShoe, rearHand, frontHand, gaze, bells: [] };
-      }
-
-      function setPath(node, points) {
-        node.setAttribute('d', `M${points.map(point).join(' L')}`);
-      }
-
-      function renderEnvironment(scene, exercise) {
-        scene.decor.replaceChildren();
-        const topDown = exercise.renderer === 'prone-top';
-        scene.ground.setAttribute('display', topDown ? 'none' : 'inline');
-        if (topDown) scene.decor.appendChild(svgNode('rect', { x:54, y:26, width:252, height:304, rx:18, class:'mv2-prop', opacity:.55 }));
-        const prop = exercise.prop;
-        if (prop?.type === 'support') {
-          scene.decor.appendChild(svgNode('rect', { x:prop.x, y:prop.y, width:prop.width, height:prop.height, rx:3, class:'mv2-prop' }));
-          scene.decor.appendChild(svgNode('path', { d:`M${prop.x + 8} ${prop.y + prop.height} V318 M${prop.x + prop.width - 8} ${prop.y + prop.height} V318`, class:'mv2-prop' }));
-        }
-        if (prop?.type === 'chair') {
-          const left = prop.seatX;
-          const right = prop.seatX + prop.seatWidth;
-          scene.decor.appendChild(svgNode('rect', { x:left, y:prop.seatY, width:prop.seatWidth, height:12, rx:3, class:'mv2-prop' }));
-          scene.decor.appendChild(svgNode('path', { d:`M${right - 10} ${prop.seatY} V${prop.seatY - prop.backHeight} M${left + 12} ${prop.seatY + 12} V318 M${right - 12} ${prop.seatY + 12} V318`, class:'mv2-prop' }));
-        }
-        if (exercise.renderer === 'offset-base') {
-          const base = svgNode('g', { 'data-motion-bell': 'true', 'data-motion-bell-prop': 'true' });
-          base.append(svgNode('path', { d:'M86 301 Q87 287 96 283 H108 Q117 287 118 301 Z', class:'mv2-kb-body' }), svgNode('path', { d:'M91 301 H113', class:'mv2-kb-handle' }));
-          scene.decor.appendChild(base);
-        }
-        if (exercise.renderMeta?.optionalProp === 'wall') scene.decor.appendChild(svgNode('path', { d:'M82 44 V318', class:'mv2-prop', opacity:.55 }));
-      }
-
-      function poseAt(exercise, elapsed) {
-        const segments = exercise.segment;
-        const total = segments.reduce((sum, value) => sum + value, 0);
-        let cursor = ((elapsed % total) + total) % total;
-        let index = 0;
-        while (index < segments.length - 1 && cursor > segments[index]) {
-          cursor -= segments[index];
-          index += 1;
-        }
-        const fromIndex = exercise.sequence[index];
-        const toIndex = exercise.sequence[(index + 1) % exercise.sequence.length];
-        const raw = Math.min(1, cursor / Math.max(1, segments[index]));
-        const hold = exercise.hold ?? .12;
-        const progress = raw < hold ? 0 : (raw - hold) / (1 - hold);
-        const eased = exercise.interpolation === 'smoother' ? smootherstep(progress) : smoothstep(progress);
-        return mixPose(exercise.poses[fromIndex], exercise.poses[toIndex], eased);
-      }
-
-      function renderPose(scene, exercise, pose) {
-        setPath(scene.rearArmShadow, [pose.ls, pose.le, pose.lw]);
-        setPath(scene.rearArm, [pose.ls, pose.le, pose.lw]);
-        setPath(scene.frontArmShadow, [pose.rs, pose.re, pose.rw]);
-        setPath(scene.frontArm, [pose.rs, pose.re, pose.rw]);
-        setPath(scene.rearLegShadow, [pose.lh, pose.lk, pose.la]);
-        setPath(scene.rearLeg, [pose.lh, pose.lk, pose.la]);
-        setPath(scene.frontLegShadow, [pose.rh, pose.rk, pose.ra]);
-        setPath(scene.frontLeg, [pose.rh, pose.rk, pose.ra]);
-        setPath(scene.rearShoe, [pose.la, pose.lt]);
-        setPath(scene.frontShoe, [pose.ra, pose.rt]);
-        scene.torso.setAttribute('d', `M${point(pose.ls)} Q${point(pose.neck)} ${point(pose.rs)} L${point(pose.rh)} Q${point([(pose.lh[0] + pose.rh[0]) / 2, (pose.lh[1] + pose.rh[1]) / 2 + 8])} ${point(pose.lh)} Z`);
-        setPath(scene.neck, [pose.neck, pose.head]);
-        scene.head.setAttribute('cx', pose.head[0]);
-        scene.head.setAttribute('cy', pose.head[1]);
-        const pelvisX = (pose.lh[0] + pose.rh[0]) / 2;
-        const pelvisY = (pose.lh[1] + pose.rh[1]) / 2;
-        scene.pelvis.setAttribute('cx', pelvisX);
-        scene.pelvis.setAttribute('cy', pelvisY);
-        scene.pelvis.setAttribute('transform', `rotate(${Math.atan2(pose.rh[1] - pose.lh[1], pose.rh[0] - pose.lh[0]) * 180 / Math.PI} ${pelvisX} ${pelvisY})`);
-        scene.rearHand.setAttribute('cx', pose.lw[0]);
-        scene.rearHand.setAttribute('cy', pose.lw[1]);
-        scene.frontHand.setAttribute('cx', pose.rw[0]);
-        scene.frontHand.setAttribute('cy', pose.rw[1]);
-        if (pose.gaze) {
-          scene.gaze.setAttribute('display', 'inline');
-          ['x1','y1','x2','y2'].forEach((attr, index) => scene.gaze.setAttribute(attr, pose.gaze[index]));
-        } else scene.gaze.setAttribute('display', 'none');
-
-        const declaredCount = expectedBellCount(exercise);
-        const environmentCount = exercise.renderer === 'offset-base' ? 1 : 0;
-        const rigCount = Math.max(0, declaredCount - environmentCount);
-        const poseBells = Array.isArray(pose.bells) && pose.bells.length
-          ? pose.bells
-          : [{ id:'primary', x:pose.kb[0], y:pose.kb[1], angle:pose.angle || 0, layer:pose.bellLayer }];
-        while (scene.bells.length < rigCount) {
-          const bell = createBell();
-          scene.bells.push(bell);
-          scene.bellLayer.appendChild(bell);
-        }
-        scene.bells.forEach((bell, index) => {
-          if (index >= rigCount) {
-            bell.setAttribute('display', 'none');
-            return;
-          }
-          const data = poseBells[index] || poseBells[0];
-          bell.setAttribute('display', 'inline');
-          bell.setAttribute('transform', `translate(${data.x} ${data.y + (exercise.renderer === 'floor-drag' ? -4 : 0)}) rotate(${data.angle || 0})`);
-          const layer = data.layer || pose.bellLayer || 'front';
-          if (['behind-head','behind-torso','behind-pelvis'].includes(layer)) scene.root.insertBefore(bell, scene.athlete);
-          else if (['behind-thigh','behind-front-thigh'].includes(layer)) scene.athlete.insertBefore(bell, scene.frontLegShadow);
-          else scene.root.appendChild(bell);
-        });
-      }
-
-      function createInstance(container, exercise, options = {}) {
-        const scene = createScene(exercise);
-        scene.root.setAttribute('transform', options.mirror ? 'translate(360 0) scale(-1 1)' : '');
-        renderEnvironment(scene, exercise);
-        container.replaceChildren(scene.svg);
-        container.dataset.motionV2 = exercise.id;
-        const staticMode = options.static === true || reduceMotionQuery.matches;
-        const start = performance.now();
-        let frame = 0;
-        let destroyed = false;
-        const tick = now => {
-          if (destroyed) return;
-          renderPose(scene, exercise, poseAt(exercise, staticMode ? 0 : now - start));
-          if (!staticMode) frame = requestAnimationFrame(tick);
-        };
-        tick(start);
-        const instance = {
-          exercise,
-          sourceName: options.sourceName,
-          mirror: options.mirror,
-          scene,
-          destroy({ clear = true } = {}) {
-            destroyed = true;
-            if (frame) cancelAnimationFrame(frame);
-            liveInstances.delete(instance);
-            if (instances.get(container) === instance) instances.delete(container);
-            if (clear && container.dataset.motionV2) {
-              container.replaceChildren();
-              delete container.dataset.motionV2;
-            }
-          }
-        };
-        liveInstances.add(instance);
-        return instance;
-      }
-
-      function mount(container, nameOrId, options = {}) {
-        if (!enabled) return false;
-        if (!(container instanceof Element)) return false;
-        const exercise = resolveExercise(nameOrId);
-        if (!exercise) return false;
-        const mirror = mirrorFor(nameOrId, exercise);
-        const current = instances.get(container);
-        if (current && current.exercise === exercise && current.mirror === mirror) return true;
-        instances.get(container)?.destroy({ clear:false });
-        try {
-          const instance = createInstance(container, exercise, { ...options, mirror, sourceName:nameOrId });
-          instances.set(container, instance);
-          return true;
-        } catch (error) {
-          console.error('[MotionRigV2] render failed', nameOrId, error);
-          return false;
-        }
-      }
-
-      function destroy(container, options) {
-        const instance = instances.get(container);
-        if (!instance) return false;
-        instance.destroy(options);
-        return true;
-      }
-
-      function destroyAll() {
-        [...liveInstances].forEach(instance => instance.destroy());
-      }
-
-      installStyles();
-      const enabled = new URLSearchParams(location.search).get('motion') === 'v2';
-      if (enabled && !document.querySelector('.motion-v2-preprod-badge')) {
-        const badge = document.createElement('div');
-        badge.className = 'motion-v2-preprod-badge';
-        badge.textContent = 'PREPROD V2';
-        badge.setAttribute('aria-hidden', 'true');
-        document.addEventListener('DOMContentLoaded', () => document.body.appendChild(badge), { once:true });
-      }
-
-      const publicApi = Object.freeze({
-        enabled,
-        exercises,
-        canonicalProfiles: [...canonicalProfiles],
-        appExerciseMap: { ...appExerciseMap },
-        resolve: resolveExercise,
-        expectedBellCount: nameOrExercise => {
-          const exercise = typeof nameOrExercise === 'string' ? resolveExercise(nameOrExercise) : nameOrExercise;
-          return exercise ? expectedBellCount(exercise) : null;
-        },
-        mapName: name => resolveExercise(name)?.id || null,
-        mount,
-        update: mount,
-        destroy,
-        destroyAll,
-        activeCount: () => liveInstances.size,
-        snapshot: () => ({ enabled, mounted:liveInstances.size, reducedMotion:reduceMotionQuery.matches })
-      });
-      globalThis.MotionRigV2 = publicApi;
-      globalThis.KettlebellMotionV2 = publicApi;
-      reduceMotionQuery.addEventListener('change', () => {
-        [...liveInstances].forEach(instance => {
-          const { sourceName, mirror } = instance;
-          const container = instance.scene.svg.parentElement;
-          instance.destroy({ clear:false });
-          if (container) {
-            const replacement = createInstance(container, instance.exercise, { sourceName, mirror, static:reduceMotionQuery.matches });
-            instances.set(container, replacement);
-          }
-        });
-      });
-      window.addEventListener('pagehide', destroyAll);
-    })();
-*/
+      if (Object.keys(appExerciseMap).length !== 97) throw new Error(`App alias mismatch: ${Object.keys(appExerciseMap).length}/97`);
 
       const SVG_NS = 'http://www.w3.org/2000/svg';
       const jointNames = ['head','neck','ls','rs','le','re','lw','rw','lh','rh','lk','rk','la','ra','lt','rt'];
@@ -1400,12 +1111,10 @@
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
       const normalizedAppMap = new Map(Object.keys(appExerciseMap).map(name => [normalizeName(name), name]));
       const point = p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`;
-      const mixNum = (a, b, t) => a + (b - a) * t;
-      const mixPoint = (a, b, t) => [mixNum(a[0], b[0], t), mixNum(a[1], b[1], t)];
       const smoothstep = t => t * t * (3 - 2 * t);
-      const smootherstep = t => t * t * t * (t * (t * 6 - 15) + 10);
 
       function canonicalIdForName(name) {
+        if (name === 'KB Swing') name = 'Kettlebell Swing';
         const exactName = Object.hasOwn(appExerciseMap, name) ? name : normalizedAppMap.get(normalizeName(name));
         if (!exactName) return null;
         const target = appExerciseMap[exactName];
@@ -1415,6 +1124,7 @@
       }
 
       function resolveExercise(name) {
+        if (name === 'KB Swing') name = 'Kettlebell Swing';
         const exactName = Object.hasOwn(appExerciseMap, name) ? name : normalizedAppMap.get(normalizeName(name));
         if (!exactName) return null;
         const target = appExerciseMap[exactName];
@@ -1450,14 +1160,16 @@
         style.id = 'motion-v2-styles';
         style.textContent = `
           .motion-v2-stage { width:100%; height:100%; display:block; overflow:visible; contain:layout paint; }
-          .motion-v2-stage .motion-v2-limb-shadow { fill:none; stroke:#0d0d0d; stroke-width:12; stroke-linecap:round; stroke-linejoin:round; opacity:.38; }
-          .motion-v2-stage .motion-v2-limb { fill:none; stroke:var(--body-color,#e8d5c0); stroke-width:7; stroke-linecap:round; stroke-linejoin:round; }
-          .motion-v2-stage .motion-v2-torso { fill:#28231f; stroke:var(--body-color,#e8d5c0); stroke-width:4; stroke-linejoin:round; }
-          .motion-v2-stage .motion-v2-head { fill:#28231f; stroke:var(--body-color,#e8d5c0); stroke-width:4; }
-          .motion-v2-stage .motion-v2-joint { fill:#28231f; stroke:var(--body-color,#e8d5c0); stroke-width:3; }
+          .motion-v2-stage .motion-v2-limb-shadow { fill:#e2c2a1; stroke:#e2c2a1; stroke-width:1; stroke-linejoin:round; }
+          .motion-v2-stage .motion-v2-limb { fill:none; stroke:#e2c2a1; stroke-width:10; stroke-linecap:round; stroke-linejoin:round; }
+          .motion-v2-stage .motion-v2-torso { fill:#fd713b;stroke:#fd713b;stroke-width:11;stroke-linejoin:round; }
+          .motion-v2-stage .motion-v2-head { fill:#e2c2a1;stroke:#e2c2a1;stroke-width:3; }
+          .motion-v2-stage .motion-v2-joint { fill:#495465;stroke:#495465;stroke-width:5; }
           .motion-v2-stage .motion-v2-hand { fill:var(--body-color,#e8d5c0); }
           .motion-v2-stage .motion-v2-bell-body { fill:#123d3a; stroke:var(--kb-color,#4ecdc4); stroke-width:4; }
           .motion-v2-stage .motion-v2-bell-handle { fill:none; stroke:var(--kb-color,#4ecdc4); stroke-width:4; stroke-linecap:round; }
+          .motion-v2-stage .far-side { stroke:#967d6c }
+          .motion-v2-stage .far-side:not(.motion-v2-limb) { fill:#967d6c }
           .motion-v2-stage .motion-v2-ground { stroke:var(--surface2,#2a2a2a); stroke-width:3; stroke-linecap:round; }
           .motion-v2-stage .motion-v2-prop { fill:#262626; stroke:var(--muted,#777); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
           .motion-v2-preprod-badge { position:fixed; z-index:9999; right:8px; bottom:max(8px,env(safe-area-inset-bottom)); padding:4px 7px; border:1px solid color-mix(in srgb,var(--rest,#4ecdc4) 60%,transparent); border-radius:999px; background:#111d; color:var(--rest,#4ecdc4); font:700 9px/1.1 sans-serif; letter-spacing:.08em; pointer-events:none; }
@@ -1490,6 +1202,9 @@
         const frontShoe = svgNode('path', { class: 'motion-v2-limb' });
         const rearHand = svgNode('circle', { r: 5, class: 'motion-v2-hand' });
         const frontHand = svgNode('circle', { r: 5, class: 'motion-v2-hand' });
+        for (const node of [rearArmShadow,rearArm,rearLegShadow,rearLeg,rearShoe,rearHand]) {
+          node.classList.add('far-side');
+        }
         athlete.append(rearArmShadow, rearArm, rearLegShadow, rearLeg, torso, neck, pelvis, head,
           frontLegShadow, frontLeg, rearShoe, frontShoe, frontArmShadow, frontArm, rearHand, frontHand);
         motionRoot.appendChild(athlete);
@@ -1504,44 +1219,98 @@
         node.setAttribute('d', `M${points.map(point).join(' L')}`);
       }
 
+      // Taper each segment toward the distal joint. The center stroke
+      // fills the joint itself even in a foreshortened side view.
+      function contour(node, a, b, c, size) {
+        function segment(start,end,w1,w2) {
+          const dx=end[0]-start[0], dy=end[1]-start[1];
+          const length=Math.hypot(dx,dy)||1;
+          const edge=(p,r)=>point([p[0]-dy*r/length,p[1]+dx*r/length]);
+          return `M${edge(start,w1)} L${edge(start,-w1)} L${edge(end,-w2)} L${edge(end,w2)} Z`;
+        }
+        node.setAttribute('d',segment(a,b,size,size*.68)+segment(b,c,size*.76,size*.42));
+      }
+
       function setLine(node, a, b) {
         node.setAttribute('x1', a[0]); node.setAttribute('y1', a[1]);
         node.setAttribute('x2', b[0]); node.setAttribute('y2', b[1]);
       }
 
-      function mixPose(a, b, t) {
+      // Monotone cubic Hermite interpolation. Shared slopes carry speed through
+      // intermediate keys, while reversals and planted contacts have zero slope.
+      function slope(a,b) { return a*b <= 0 ? 0 : 2*a*b/(a+b); }
+      function timelineAt(exercise, normalized) {
+        const {segment,sequence,poses} = exercise;
+        let cursor = normalized * segment.reduce((sum,value)=>sum+value,0);
+        let i = 0;
+        while (i < segment.length-1 && cursor > segment[i]) cursor -= segment[i++];
+        const at = delta => (i+delta+sequence.length)%sequence.length;
+        const [prev,a,b,next] = [-1,0,1,2].map(d=>poses[sequence[at(d)]]);
+        const dt = segment[i], t = cursor/dt, u = 1-t;
+        const curve = (p,x,y,q) => {
+          const velocity = (y-x)/dt;
+          const enter = slope((x-p)/segment[at(-1)],velocity);
+          const exit = slope(velocity,(q-y)/segment[at(1)]);
+          return x + (y-x)*smoothstep(t) + dt*t*u*(u*enter-t*exit);
+        };
         const pose = {};
-        jointNames.concat(['kb']).forEach(name => {
-          if (a[name] && b[name]) pose[name] = mixPoint(a[name], b[name], t);
-        });
-        pose.angle = mixNum(a.angle || 0, b.angle || 0, t);
-        if (Array.isArray(a.bells) && Array.isArray(b.bells)) {
-          pose.bells = a.bells.map((bell, index) => {
-            const next = b.bells.find(candidate => candidate.id === bell.id) || b.bells[index] || bell;
-            return { id: bell.id || next.id || `bell-${index}`, x: mixNum(bell.x, next.x, t),
-              y: mixNum(bell.y, next.y, t), angle: mixNum(bell.angle || 0, next.angle || 0, t),
-              layer: t < .5 ? bell.layer : next.layer };
+        for (const key of jointNames.concat('kb')) {
+          if (!a[key] || !b[key]) continue;
+          pose[key] = a[key].map((x,k)=>curve(prev[key]?.[k]??x,x,b[key][k],next[key]?.[k]??b[key][k]));
+        }
+        pose.angle = curve(prev.angle||0,a.angle||0,b.angle||0,next.angle||0);
+        pose.bellLayer = (t<.5?a:b).bellLayer;
+        if (a.bells && b.bells) {
+          pose.bells = a.bells.map((bell,index)=>{
+            const find = frame => frame.bells?.find(item=>item.id===bell.id) || frame.bells?.[index] || bell;
+            const target = find(b);
+            const result = {...(t<.5?bell:target)};
+            for (const key of ['x','y','angle']) {
+              result[key] = curve(find(prev)[key]||0,bell[key]||0,target[key]||0,find(next)[key]||0);
+            }
+            return result;
           });
         }
-        pose.props = { ...(t < .5 ? a.props : b.props) };
-        pose.bellLayer = t < .5 ? a.bellLayer : b.bellLayer;
-        return pose;
-      }
-
-      function timelineAt(exercise, normalized) {
-        const total = exercise.segment.reduce((sum, value) => sum + value, 0);
-        let cursor = normalized * total;
-        let index = 0;
-        while (index < exercise.segment.length - 1 && cursor > exercise.segment[index]) {
-          cursor -= exercise.segment[index++];
+        // Handles sitting on the palm track the grip instead of hovering
+        // above it. A goblet grip is on both horns, not at the top.
+        if (['single-arm-floor-press','kb-arm-bar'].includes(exercise.id)) {
+          pose.kb=[pose.lw[0]-15,pose.lw[1]+9];
+          pose.angle=59;
+        } else if (exercise.id==='goblet-curl') {
+          pose.kb=[180,pose.lw[1]+7];
+        } else if (exercise.id==='overhead-triceps-extension') {
+          pose.kb=[180,pose.lw[1]+10];
+          pose.angle=0;
+          pose.bellLayer='behind-head';
+        } else if (exercise.id==='windmill') {
+          pose.le=[pose.ls[0],pose.ls[1]-40];
+          pose.lw=[pose.ls[0],pose.ls[1]-80];
+          pose.kb=[pose.lw[0]-15,pose.lw[1]+9];
+          pose.angle=59;
         }
-        const fromIndex = exercise.sequence[index];
-        const toIndex = exercise.sequence[(index + 1) % exercise.sequence.length];
-        const raw = Math.min(1, cursor / exercise.segment[index]);
-        const hold = exercise.hold ?? .18;
-        const moving = raw < hold ? 0 : (raw - hold) / (1 - hold);
-        const eased = exercise.interpolation === 'smoother' ? smootherstep(moving) : smoothstep(moving);
-        return { pose: mixPose(exercise.poses[fromIndex], exercise.poses[toIndex], eased), phase: fromIndex };
+        if (exercise.id==='swing' || exercise.id==='single-arm-swing') {
+          // Pendulum in the sagittal plane. Allow the hips to drive before
+          // the bell rises, and hinge late as the bell returns.
+          const single = exercise.id==='single-arm-swing';
+          const swing = (1-Math.cos(2*Math.PI*normalized))/2;
+          const drive = smoothstep(Math.min(1,swing*2.35));
+          const tilt = (1-drive)*.97;
+          const x = 225-35*drive, y = 206-18*drive;
+          const along = (d,offset=0)=>[x-d*Math.sin(tilt)+offset,y-d*Math.cos(tilt)];
+          pose.lh=along(0,-8); pose.rh=along(0,8);
+          pose.ls=along(85,-8); pose.rs=along(85,8);
+          pose.neck=along(98); pose.head=along(126);
+          pose.la=[166,310]; pose.ra=[214,310]; pose.lt=[146,312]; pose.rt=[194,312];
+          pose.lk=[151+23*drive,251]; pose.rk=[188+18*drive,251];
+          const angle = .80-2.29*swing;
+          const arm = (d,offset=0)=>[along(85)[0]+d*Math.sin(angle)+offset,along(85)[1]+d*Math.cos(angle)];
+          pose.le=arm(40,-5);pose.lw=arm(80,-3);
+          pose.re=single ? along(47,37) : arm(40,5);
+          pose.rw=single ? along(9,45) : arm(80,3);
+          pose.kb=arm(17+80);pose.angle=-angle*180/Math.PI;
+          pose.bellLayer=swing<.12?'behind-pelvis':'front';
+        }
+        return {pose,phase:sequence[i]};
       }
 
       function expectedBellCount(exercise) {
@@ -1588,6 +1357,8 @@
       }
 
       function placeBell(instance, node, layer) {
+        if (node.dataset.layer === layer) return;
+        node.dataset.layer = layer;
         const { nodes } = instance;
         if (['behind-head','behind-torso','behind-pelvis'].includes(layer)) nodes.athlete.insertBefore(node, nodes.torso);
         else if (['behind-thigh','behind-front-thigh'].includes(layer)) nodes.athlete.insertBefore(node, nodes.frontLegShadow);
@@ -1613,15 +1384,16 @@
       }
 
       function renderInstance(instance) {
+        instance.onFrame?.(instance.progress);
         const { exercise: ex, nodes } = instance;
         const { pose, phase } = timelineAt(ex, instance.progress);
-        setPath(nodes.rearArmShadow, [pose.ls, pose.le, pose.lw]);
+        contour(nodes.rearArmShadow, pose.ls, pose.le, pose.lw, 9);
         setPath(nodes.rearArm, [pose.ls, pose.le, pose.lw]);
-        setPath(nodes.frontArmShadow, [pose.rs, pose.re, pose.rw]);
+        contour(nodes.frontArmShadow, pose.rs, pose.re, pose.rw, 9);
         setPath(nodes.frontArm, [pose.rs, pose.re, pose.rw]);
-        setPath(nodes.rearLegShadow, [pose.lh, pose.lk, pose.la]);
+        contour(nodes.rearLegShadow, pose.lh, pose.lk, pose.la, 13);
         setPath(nodes.rearLeg, [pose.lh, pose.lk, pose.la]);
-        setPath(nodes.frontLegShadow, [pose.rh, pose.rk, pose.ra]);
+        contour(nodes.frontLegShadow, pose.rh, pose.rk, pose.ra, 13);
         setPath(nodes.frontLeg, [pose.rh, pose.rk, pose.ra]);
         setPath(nodes.rearShoe, [pose.la, pose.lt]);
         setPath(nodes.frontShoe, [pose.ra, pose.rt]);
@@ -1644,7 +1416,7 @@
       }
 
       function ensureLoop() {
-        if (animationFrame || reducedMotion.matches || document.hidden || !instances.size) return;
+        if (animationFrame || reducedMotion.matches || document.hidden || ![...instances].some(item=>!item.paused && item.container.offsetParent !== null)) return;
         animationFrame = requestAnimationFrame(tick);
       }
 
@@ -1654,11 +1426,11 @@
         lastFrame = now;
         instances.forEach(instance => {
           if (!instance.container.isConnected) {
-            instances.delete(instance);
+            destroy(instance.container);
             return;
           }
-          if (instance.container.offsetParent === null) return;
-          instance.progress = (instance.progress + dt / (instance.exercise.duration || 4200)) % 1;
+          if (instance.paused || instance.container.offsetParent === null) return;
+          instance.progress = (instance.progress + dt * (instance.speed ?? 1) / (instance.exercise.duration || 4200)) % 1;
           renderInstance(instance);
         });
         ensureLoop();
@@ -1706,7 +1478,8 @@
         } else ensureLoop();
       });
       document.addEventListener('visibilitychange', () => document.hidden ? stopLoop() : ensureLoop());
-      window.addEventListener('pagehide', () => destroy());
+      window.addEventListener('pagehide', stopLoop);
+      window.addEventListener('pageshow', ensureLoop);
 
       if (enabled) {
         injectStyles();
@@ -1726,6 +1499,18 @@
         mapName: canonicalIdForName,
         mount,
         update: mount,
+        playback(container, {paused, speed, progress, onFrame}) {
+          const instance = instancesByContainer.get(container);
+          if (!instance) return;
+          if (onFrame) instance.onFrame = onFrame;
+          if (paused !== undefined) instance.paused = paused;
+          if (speed !== undefined) instance.speed = speed;
+          if (progress !== undefined) {
+            instance.progress = Math.max(0, Math.min(1,progress));
+            renderInstance(instance);
+          }
+          ensureLoop();
+        },
         destroy,
         expectedBellCount: name => {
           const resolved = resolveExercise(name);
