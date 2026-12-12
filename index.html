@@ -2320,6 +2320,19 @@
   @media(prefers-reduced-motion:reduce) {
     .wo-switch-cue.active { opacity:1;transform:none }
   }
+  #views { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:10px 0 0 }
+  #views button { font-size:12px;padding:4px;min-width:0;background:#202326;border:1px solid transparent }
+  #views button[aria-pressed=true] { border-color:var(--rest);color:var(--rest);background:#193633 }
+  #library-title::after { content:'3D';display:inline-block;margin-left:10px;font:700 12px monospace;letter-spacing:1px;color:var(--rest);vertical-align:middle }
+  #demonstration { height:min(37dvh,350px);min-height:180px }
+  #seq-visual { min-width:0 }
+  #library-video:not([hidden]) { text-decoration:none;font-size:14px }
+  @media(max-height:740px) {
+    #library { padding:12px;max-height:96dvh }
+    #views,#movement { margin-top:5px }
+    #coaching { margin-top:8px;font-size:14px }
+    #demonstration { height:32dvh }
+  }
 </style>
 </head>
 <body>
@@ -2532,6 +2545,12 @@
 <dialog id="library" aria-labelledby="library-title">
   <form method="dialog"><h2 class="studio-title" id="library-title"></h2><button aria-label="Fermer / Close">✕</button></form>
   <select id="movement" aria-labelledby="library-title"></select>
+  <div id="views" role="group">
+    <button type="button" data-view="auto" aria-pressed="true">Auto</button>
+    <button type="button" data-view="0" aria-pressed="false">Face</button>
+    <button type="button" data-view="90" aria-pressed="false">Profil</button>
+    <button type="button" data-view="180" aria-pressed="false">Dos</button>
+  </div>
   <div id="demonstration"></div>
   <div class="playback">
     <button id="freeze" type="button">Ⅱ</button>
@@ -2539,7 +2558,7 @@
     <button id="speed" type="button" aria-pressed="false">0.5×</button>
   </div>
   <ol id="coaching"></ol>
-  <a id="library-video" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">YouTube ↗</a>
+  <a id="library-video" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">YouTube →</a>
 </dialog>
 
 <!-- ──── PREVIEW ──── -->
@@ -6874,6 +6893,7 @@ function shouldTriggerMidpointCue(step, remaining) {
 }
 
 function triggerMidpointCue() {
+  window.KettlebellMotionV2?.playback(document.getElementById('wo-anim'),{otherSide:true,progress:0});
   const cue = document.getElementById('wo-switch-cue');
   cue.textContent = t('perSideCue');
   cue.classList.remove('active');
@@ -7060,6 +7080,7 @@ function renderSequenceRunner() {
     updateDemoLink('seq-demo', null);
   } else {
     renderExerciseVisual('seq-visual', current.name, getVisual(current.name).svg);
+    window.KettlebellMotionV2?.playback(document.getElementById('seq-visual'),{paused:runnerPaused});
     document.getElementById('seq-name').textContent = exName(current.name);
     document.getElementById('seq-target').textContent = exerciseTarget(current);
     document.getElementById('seq-coach').innerHTML = displaySteps(current.name).map(step => `<span>${step}</span>`).join('');
@@ -7475,7 +7496,15 @@ function initLibrary() {
   const freeze = document.getElementById('freeze');
   const speed = document.getElementById('speed');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused, slow;
+  const views = document.getElementById('views');
+  const angles = [...views.querySelectorAll('button')];
+  let paused, slow, angle = null;
+  function setView(button) {
+    angle = button.dataset.view === 'auto' ? null : Number(button.dataset.view);
+    angles.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    api.playback(stage,{angle});
+  }
+  angles.forEach(button=>button.onclick=()=>setView(button));
   function playback() {
     freeze.textContent = paused ? '▶︎' : '❚❚';
     freeze.setAttribute('aria-label', paused ? (currentLang==='fr'?'Lire':'Play') : 'Pause');
@@ -7493,7 +7522,7 @@ function initLibrary() {
       video.setAttribute('aria-label',t('demoAria')(exName(name)));
     }
     api.mount(stage,name);
-    api.playback(stage,{progress:0,onFrame:value=>{range.value=Math.round(value*1000);}});
+    api.playback(stage,{angle,progress:0,onFrame:value=>{range.value=Math.round(value*1000);}});
     playback();
     document.getElementById('coaching').replaceChildren(...displaySteps(name).map(text=>{
       const li = document.createElement('li');
@@ -7503,6 +7532,10 @@ function initLibrary() {
   }
   function openLibrary(initialName) {
     document.getElementById('library-title').textContent = launch.textContent;
+    const fr = currentLang === 'fr';
+    views.setAttribute('aria-label', fr ? 'Angle de vue' : 'Camera angle');
+    const labels = fr ? ['Auto','Face','Profil','Dos'] : ['Auto','Front','Side','Back'];
+    angles.forEach((button,index)=>{button.textContent=labels[index];});
     select.replaceChildren(...api.appExerciseNames.slice().sort((a,b)=>exName(a).localeCompare(exName(b),currentLang))
       .map(name=>new Option(exName(name),name)));
     select.value = initialName === 'KB Swing' ? 'Kettlebell Swing' : initialName;
@@ -7623,6 +7656,7 @@ function showTimer() {
 
   const visual = getVisual(step.type === 'work' ? step.name : '_rest');
   renderExerciseVisual('wo-anim', step.type === 'work' ? step.name : null, visual.svg);
+  window.KettlebellMotionV2?.playback(document.getElementById('wo-anim'),{paused:false,otherSide:false,progress:0});
   updateDemoLink('wo-demo', step.type === 'work' ? step.name : '');
   const miniSteps = step.type === 'work' ? displaySteps(step.name) : displaySteps('_rest');
   document.getElementById('wo-steps-mini').innerHTML = miniSteps.map(s =>
@@ -8028,6 +8062,7 @@ document.getElementById('cp-go').addEventListener('click', () => {
 document.getElementById('btn-pause').addEventListener('click', () => {
   paused = !paused;
   pauseClock(paused);
+  window.KettlebellMotionV2?.playback(document.getElementById('wo-anim'),{paused});
   document.getElementById('btn-pause').textContent = paused ? '▶' : '⏸';
 });
 

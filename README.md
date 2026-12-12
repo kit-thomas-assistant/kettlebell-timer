@@ -6,7 +6,7 @@ A minimal, offline-first kettlebell workout timer with animated exercise demonst
 
 ## Features
 
-- **Animated exercise demos** : SVG stick figures plus a targeted YouTube technique search (never a brittle single-video link)
+- **Animated exercise demos** : 79 procedural 3D demonstrations with four camera views, slow playback, scrubbing and a targeted YouTube technique search (never a brittle single-video link)
 - **12-second preview** before each exercise with step-by-step instructions
 - **Configurable workouts** : 10 / 15 / 20 min, beginner or intermediate
 - **Auto-generated circuits** : randomized from a pool of 50+ kettlebell and bodyweight exercises, with movement-family diversity
@@ -15,7 +15,7 @@ A minimal, offline-first kettlebell workout timer with animated exercise demonst
 - **Conservative load suggestions** : lighter available bells for overhead/technical work, heavier available bells for hinges, squats, rows and carries, with one optional “Use lighter weights” action
 - **Guided 20-minute recipe** : the David Nateli full-body sequence runs inside Circuit mode with automatic transitions, four ordered passes, rep targets as guidance and midpoint side-switch cues
 - **Guided sessions layer** : progressive disclosure keeps fixed recipes separate from random generation. Minimal 3 runs 10 total thrusters (5/side), 12 total rows (6/side), then 15 swings in that exact order, with a 60 / 90 / 120 / 180s round-rest choice and a 3–4 quality-round cue
-- **Guided hip-mobility utility** : a secondary homepage card launches seven fixed no-equipment movements from the saved mobility routine, with bespoke animated SVG demos, manual 1/7 progress and conservative range/pain cues. Completion stays separate from kettlebell history and never advances the weekly plan
+- **Guided hip-mobility utility** : a secondary homepage card launches seven fixed no-equipment movements from the saved mobility routine, with articulated 3D demos, manual 1/7 progress and conservative range/pain cues. Completion stays separate from kettlebell history and never advances the weekly plan
 - **Real AMRAP runner** : Full-body Density uses a fixed six-movement checklist, 10 / 12 / 15 / 20-minute clock, manual exercise advancement, visible round counter, pause/resume and free rest
 - **Optional 5-minute finisher** : after a completed main workout, add two or three rounds of two-hand goblet curls, light overhead triceps extensions and halos. It is attached to the original history entry and never advances the weekly lane twice
 - **End-of-workout achievement** : skipping, completing or stopping the optional finisher opens a final recap with the real weekly 3-session progress, weekly streak, saved-session total and a six-week activity view. Ten sub-second celebration signatures rotate randomly, with reduced-motion support
@@ -26,7 +26,7 @@ A minimal, offline-first kettlebell workout timer with animated exercise demonst
 - **Hard category filters** : disabling upper/lower/full body/core immediately removes that category
 - **Audio cues** : beeps at transitions and 3-second warnings
 - **Screen wake lock** : keeps the display on during your workout
-- **Offline workout core** : the timer, SVG demos and workout history work without a network; YouTube demos require a connection
+- **Offline workout core** : the timer, 3D demos and workout history work without a network; YouTube demos require a connection
 - **Weekly consistency** : a 12-week activity heatmap, three-session weekly target and non-punitive weekly streak appear below the primary start action
 - **Optional cloud history** : passwordless email OTP sync through Supabase, with local-first saves, offline retry and deterministic cross-device merging. Workouts never require an account or network
 
@@ -101,12 +101,20 @@ Regeneration compares movement-family signatures with the displayed plan and the
 
 ## Stack
 
-- Pure HTML / CSS / JS — single file, no build step
-- SVG animations (CSS keyframes)
+- Static HTML, CSS and JavaScript with no build step
+- A shared 3D rig, two-bone inverse kinematics and an orthographic software renderer on Canvas 2D. The renderer projects oriented ellipsoids into a depth buffer. The original SVG artwork remains available as a fallback.
 - Web Audio API for beeps
 - Screen Wake Lock API
 - localStorage for equipment selection, the versioned frozen weekly plan and the offline-first workout history cache
 - Supabase Auth + Postgres for optional cross-device history sync (history only, no equipment/preferences)
+
+### Movement review
+
+Open **Exercises** in the header or choose **Demo** beside a planned exercise. Pause, scrub the timeline, and switch between Auto, Front, Side and Back. The chosen angle persists while browsing. Reduced motion keeps the pose still and permits manual scrubbing.
+
+The compatibility entry point remains `motion-rigs-v2.js`. Its catalogue maps 97 names to 79 profiles. In `frame`, positions are measured in metres with Y up and Z forward. The same geometry, camera fitting, lighting and timing are used during preview, timed intervals and guided routines. These are illustrative demonstrations, not motion capture.
+
+Run `CHROMIUM_BIN=/usr/bin/chromium node tests/motion-v2-preprod-diagnostic.mjs` to check equipment, loop continuity, limb lengths, ground clearance, camera controls, and lifecycle.
 
 ### Supabase setup
 

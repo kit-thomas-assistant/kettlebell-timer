@@ -75,8 +75,12 @@ try {
 
   const result = await evaluate(ws, `(async () => {
     const api = window.KettlebellMotionV2;
-    const visibleBellCount = container => [...container.querySelectorAll('[data-motion-bell]')]
-      .filter(node => getComputedStyle(node).display !== 'none').length;
+    const rendered = stage => {
+      const canvas = stage.querySelector('canvas.athlete-3d');
+      if (!canvas) return false;
+      const rgba = canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+      return rgba.some((v,i)=>i%4===0 && v>150 && rgba[i+3]===255);
+    };
     const surfaces = ['pv-anim', 'wo-anim', 'seq-visual'].map(id => document.getElementById(id));
     const cases = [
       ['Goblet Squat', 1],
@@ -88,7 +92,7 @@ try {
     ];
     const bellChecks = cases.map(([name, expected]) => {
       const mounted = renderExerciseVisual('pv-anim', name, getVisual(name).svg);
-      return { name, mounted, expected, actual: visibleBellCount(surfaces[0]), apiExpected: api.expectedBellCount(name) };
+      return { name, mounted, expected, actual: rendered(surfaces[0]) ? api.sample(name,0).bells.length : -1, apiExpected: api.expectedBellCount(name) };
     });
     renderExerciseVisual('pv-anim', 'Goblet Squat', getVisual('Goblet Squat').svg);
     const originalSvg = surfaces[0].firstElementChild;
@@ -140,23 +144,51 @@ try {
     const stage = document.getElementById('demonstration');
     document.getElementById('browse').click();
     const errors = [];
+    const distance = (a,b) => Math.hypot(...a.map((v,i)=>v-b[i]));
     for (const name of api.appExerciseNames) {
       if (!api.mount(stage,name)) { errors.push(name); continue; }
-      for (let frame=0;frame<=40;frame++) {
-        api.playback(stage,{paused:true,progress:frame/40});
-        if (/NaN|undefined|Infinity/.test(stage.innerHTML)) errors.push([name,frame]);
+      const initial=api.sample(name,0);
+      let prev=initial;
+      for(let f=0;f<=240;f++) {
+        const pose=api.sample(name,f/240);
+        if(pose.bells.length!==api.expectedBellCount(name))errors.push([name,f,'equipment']);
+        for (const side of [-1,1]) {
+          const limb=pose.limbs[side];
+          const {hip,knee,ankle,shoulder,elbow,hand}=limb;
+          for(const [a,b,length] of [[hip,knee,.445],[knee,ankle,.435],[shoulder,elbow,.312],[elbow,hand,.336]]) {
+            const error=Math.abs(distance(a,b)-length);
+            if(!Number.isFinite(error)||error>.011)errors.push([name,f,'length',error]);
+          }
+          for(const key of ['hand','ankle','elbow','knee']) {
+            if(distance(limb[key],prev.limbs[side][key])>.1)errors.push([name,f,key,'jump']);
+            if(f===240&&distance(limb[key],initial.limbs[side][key])>.0001)errors.push([name,'loop',key]);
+            if(limb[key][1]<.032)errors.push([name,f,key,'ground']);
+          }
+        }
+        for(const bell of pose.bells) {
+          if(![...bell.grip,...bell.axis,...bell.down].every(Number.isFinite) ||
+            bell.grip[1]+.142*bell.down[1]<.08)errors.push([name,f,'bell']);
+        }
+        prev=pose;
+        if(errors.length>15)throw Error(JSON.stringify(errors));
       }
     }
     api.mount(stage,'KB Swing');
-    const feet = new Set();
-    const heights = [];
+    const feet = new Set(), heights = [];
     for (const progress of [0,.25,.5,.75,1]) {
-      api.playback(stage,{paused:true,progress});
-      const paths = [...stage.querySelectorAll('path.motion-v2-limb')];
-      feet.add(paths.slice(-3,-1).map(p=>p.getAttribute('d')).join(' '));
-      heights.push(stage.querySelector('.motion-v2-head').cy.baseVal.value);
+      const pose = api.sample('KB Swing',progress);
+      feet.add(JSON.stringify([pose.limbs[-1].ankle,pose.limbs[1].ankle]));
+      heights.push(pose.chest[1]);
     }
-    const swing = feet.size===1 && heights[0] > heights[2]+30 && heights[0]===heights[4];
+    const swing = feet.size===1 && heights[2] > heights[0]+.15 && heights[0]===heights[4];
+    api.playback(stage,{paused:true,progress:.4});
+    const views=new Set();
+    for(const angle of document.querySelectorAll('#views button')){
+      angle.click();
+      views.add(stage.querySelector('canvas').toDataURL());
+      if(angle.getAttribute('aria-pressed')!=='true')errors.push('angle state');
+    }
+    if(views.size!==4)errors.push('camera projection');
     document.getElementById('library').close();
     await new Promise(resolve=>setTimeout(resolve,35));
     const closed = api.snapshot().mounted===2;
@@ -186,7 +218,7 @@ try {
   }
 
   if (failures.length) throw new Error(`Motion V2 diagnostics failed: ${failures.join(', ')}`);
-  console.log(`Motion V2 preprod diagnostics passed: ${result.bellChecks.length} bell-count cases, 3 surfaces, fallback, idempotence, reduced motion, 97 names × 41 frames, swing, history and clock.`);
+  console.log(`3D motion diagnostics passed: ${result.bellChecks.length} bell-count cases, 3 surfaces, fallback, idempotence, reduced motion, 97 names × 241 poses, 4 views, swing, history and clock.`);
   ws.close();
 } finally {
   browser.kill('SIGTERM');
